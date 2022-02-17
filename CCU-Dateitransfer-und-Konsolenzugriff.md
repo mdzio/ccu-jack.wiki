@@ -68,7 +68,7 @@ R                                     | Überschreibe bis ESC
 0 (Null)                              | Zeilenanfang
 $                                     | Zeilenende
 _n_ G                                 | Gehe zu Zeile _n_
-/ _Suchmuster_                        | Suche nach Regular Expression
+/ _Suchmuster_                        | Suche nach dem _Suchmuster_
 n                                     | Nächste Fundstelle
 N                                     | Vorherige Fundstelle
 : / _Suchmuster_ / _Text_ /           | Ersetze _Suchmuster_ durch _Text_ einmal in der Zeile
@@ -77,3 +77,5 @@ N                                     | Vorherige Fundstelle
 .                                     | Letzten Befehl wiederholen
 :q!                                   | Beenden ohne Speichern
 :wq                                   | Beenden mit Speichern
+
+Bei dem _Suchmuster_ handelt es sich um einen [regulären Ausdruck](https://www-user.tu-chemnitz.de/~hot/VIM/VIM/regexp.html).
