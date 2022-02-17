@@ -4,4 +4,4 @@
 
 * Tipps & Tricks
   * [Add-On Installationsdetails](AddOn-Installationsdetails)
-  * [CCU Dateitransfer](CCU-Dateitransfer)
+  * [CCU-Dateitransfer und Konsolenzugriff](CCU-Dateitransfer-und-Konsolenzugriff)
