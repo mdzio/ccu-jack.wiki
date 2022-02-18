@@ -26,7 +26,7 @@ Starten des CCU-Jacks (Es muss der Parameter _init_ verwendet werden.):
 
 ## Konfigurationsdatei editieren
 
-Mit dem vorinstallierten [Editor VI](CCU-Dateitransfer-und-Konsolenzugriff#editor-vi) kann die Konfigurationsdatei editiert werden. Die Konfigurationsdatei darf nur editiert werden, wenn der CCU-Jack gestoppt ist:
+Mit dem vorinstallierten [Editor VI](CCU-Dateitransfer-und-Konsolenzugriff#texteditor-vi) kann die Konfigurationsdatei editiert werden. Die Konfigurationsdatei darf nur editiert werden, wenn der CCU-Jack gestoppt ist:
 ```
 vi /usr/local/addons/ccu-jack/ccu-jack.config
 ```
