@@ -4,21 +4,21 @@ Mit der [MQTT-Brücke](MQTT-Bridge) können physische Geräte einer entfernten C
 
 ### Beispiel für einen Schaltaktor
 
-Folgender Aktor einer entfernten CCU soll in der lokalen CCU als zusätzliches Gerät verwendet werden können:
+Folgender Schaltaktor einer entfernten CCU soll in der lokalen CCU als zusätzliches Gerät verwendet werden können:
 
 ![Reales Gerät](media/surrogate-real-actor.png)
 
-Dafür müssen als erstes die MQTT-Topics für den Status und das Setzen ermittelt werden. Diese werden im CCU-Jack-Navigator bei dem Gerät angezeigt:
+Dafür müssen als erstes die _MQTT-Topics_ für den Status und das Setzen ermittelt werden. Diese werden im CCU-Jack-Navigator bei dem Gerät angezeigt:
 
 ![Geräte-Topics](media/surrogate-topics.png)
 
-Mit einem MQTT-Client (z.B. MQTT Explorer) kann auch der zuletzt gesendete Wert angeschaut werden:
+Mit einem MQTT-Client (z.B. [MQTT Explorer](http://mqtt-explorer.com)) kann auch der zuletzt gesendete Wert angeschaut werden:
 
 ![Topics im MQTT-Explorer](media/surrogate-topics-explorer.png)
 
 Als nächstes muss im lokalen CCU-Jack eine MQTT-Brücke zur entfernten CCU eingerichtet werden (s.a. [Beschreibung der MQTT-Brücke](MQTT-Bridge)). Im entfernten CCU-Jack ist dafür noch ein Benutzer anzulegen.
 
-Folgende vereinfachte Konfiguration, es werden alle Geräte übertragen,  wird für dieses Beispiel verwendet.
+Folgende vereinfachte Konfiguration, es werden alle Geräte übertragen,  wird für dieses Beispiel verwendet:
 
 ```json
 {
@@ -57,7 +57,7 @@ Folgende vereinfachte Konfiguration, es werden alle Geräte übertragen,  wird f
 
 Hinweis: Die Konfigurationsdatei des CCU-Jacks darf nur geändert werden, wenn der CCU-Jack gestoppt ist.
 
-Im lokalen CCU-Jack ist ein virtuelles Gerät mit einem Kanal vom Typ "MQTT Schaltaktor mit Rückmeldung" anzulegen:
+Im lokalen CCU-Jack ist dann ein virtuelles Gerät mit einem Kanal vom Typ _MQTT Schaltaktor mit Rückmeldung_ anzulegen:
 
 ![Virtuelles Gerät anlegen](media/surrogate-virt-actor-create.png)
 
