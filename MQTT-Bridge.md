@@ -67,7 +67,7 @@ Auf dem lokalen MQTT-Server wird das _Topic_ aus den Eigenschaften `LocalPrefix`
 
 Die eingehenden und ausgehenden _Topics_ dürfen sich nicht überlappen, da ansonsten eine MQTT-Nachricht unendlich zwischen den Servern hin und her geschickt wird.
 
-## Beispiele
+## Beispiel
 
 Im folgenden Konfigurationsbeispiel werden alle _Topics_ einer zweiten CCU abonniert und erscheinen mit dem Präfix `remote-ccu/recv/` auf dem lokalen MQTT-Server. Werden auf dem lokalen Server MQTT-Nachrichten mit dem _Topic_-Präfix `remote-ccu/send/` publiziert, so erscheinen sie auf dem entfernten Server ohne dieses Präfix.
 

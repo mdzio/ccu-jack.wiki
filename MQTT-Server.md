@@ -34,4 +34,4 @@ Die Retain-Eigenschaft wird bei allen Datenpunkten gesetzt, außer der Parameter
 
 _Hinweis:_ Homematic **IP** Sender (z.B. Taster) senden erst Benachrichtigungen an die CCU und damit an den CCU-Jack, wenn sie in einem CCU-Programm verwendet werden. Gegebenenfalls müssen sie also in einem funktionslosen CCU-Programm als Auslöser angegeben werden. (Stichwort: reportValueUsage)
 
-Die Abbildung der CCU-Datentypen auf JSON ist im [Abschnitt unten](CCU-Datentypen) zu finden.
+Die Abbildung der CCU-Datentypen auf JSON ist im [in einem gesonderten Abschnitt](CCU-Datentypen) beschrieben.

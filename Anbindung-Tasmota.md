@@ -75,5 +75,5 @@ _Hinweis: Wenn die Parameterwerte erneut betrachtet werden, so werden die " (dop
 
 ## Abschluss
 
-Damit ist die WLAN-Steckdose über die Web-UI bedienbar und kann wie ein HM-Gerät auch innerhalb von CCU-Programmen verwendet werden. Weitere Informationen zu den virtuellen Geräten sind in der CCU-Jack Dokumentation zu finden (Kapitel ["Virtuelle Geräte"](https://github.com/mdzio/ccu-jack#virtuelle-geräte) und Kapitel ["Virtuelle Geräte im CCU-Jack"](virtual-devices.md))
+Damit ist die WLAN-Steckdose über die Web-UI bedienbar und kann wie ein HM-Gerät auch innerhalb von CCU-Programmen verwendet werden. Weitere Informationen zu den virtuellen Geräten sind in der CCU-Jack Dokumentation zu finden (Kapitel ["Virtuelle Geräte"](Virtuelle-Geräte)).
 

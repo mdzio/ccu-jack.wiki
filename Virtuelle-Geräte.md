@@ -160,7 +160,7 @@ MATCHER           | Vergleichsfunktion für die Überprüfung der Payload mit de
 OPEN_PATTERN      | Prüfmuster für die MQTT-Payload für den geöffneten Zustand (abhängig von MATCHER)
 CLOSED_PATTERN    | Prüfmuster für die MQTT-Payload für den geschossenen Zustand (abhängig von MATCHER)
 
-### MQTT-Dimmer (demnächst)
+### MQTT-Dimmer (ab v2.0.62)
 
 Mit dem MQTT-Dimmer kann ein Analogwert/Zahlenwert per MQTT gesendet werden. Der Wertebereich kann mit den Einstellungsparametern `RANGE_MIN` und `RANGE_MAX` angepasst werden. Die Parameter `COMMAND_TOPIC`, `RETAIN` und `TEMPLATE` enthalten die nötigen Informationen zum Senden der MQTT-Nachricht. Durch die (optionale) Angabe der Parameter `FEEDBACK_TOPIC`, `PATTERN`, `EXTRACTOR` und `REGEXP_GROUP` kann der gespeicherte Wert in der CCU durch das MQTT-Gerät auch aktualisiert werden.
 

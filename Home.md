@@ -20,12 +20,12 @@
   * [Anbindung CUxD](CUxD)
   * [MQTT-Brücke zu anderen MQTT-Servern](MQTT-Bridge)
   * [Cross-origin resource sharing (CORS)](CORS)
-  * [Unterstützung](Unterstützung)
 * Anwendungsbeispiele
   * [CURL-Beispiele für die REST-API](CURL)
   * [Anbindung einer WLAN-Steckdose mit Tasmota-Firmware](Anbindung-Tasmota)
-  * [Geräte-Surrogate](Geräte-Surrogate)
+  * [Geräte-Surrogate für physische Geräte anderer CCUs](Geräte-Surrogate)
   * [Android-Apps](Android-Apps)
+* [Unterstützung bei Problemen](Unterstützung)
 * Tipps & Tricks
   * [Add-On Installationsdetails](AddOn-Installationsdetails)
   * [CCU-Dateitransfer und Konsolenzugriff](CCU-Dateitransfer-und-Konsolenzugriff)
