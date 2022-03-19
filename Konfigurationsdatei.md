@@ -1,0 +1,68 @@
+# Konfiguration
+
+Die Konfiguration des CCU-Jacks erfolgt über die Datei `ccu-jack.cfg`, die im Installationsverzeichnis zu finden ist. Viele Konfigurationsoptionen können bereits über das Web-UI geändert werden. Ansonsten kann diese Datei mit einem Texteditor angepasst werden, während der CCU-Jack nicht gestartet ist. Das Format der Datei ist [JSON](https://de.wikipedia.org/wiki/JavaScript_Object_Notation). Bei einer Installation als Add-On auf der CCU muss in der Regel die Konfigurationsdatei nicht angepasst werden.
+
+Beispielkonfigurationsdatei:
+```
+{
+  "CCU": {
+    "Address": "192.168.0.10",
+    "Interfaces": [
+      "BidCosRF",
+      "HmIPRF",
+      "VirtualDevices"
+    ],
+    "InitID": "CCU-Jack"
+  },
+  "Host": {
+    "Name": "",
+    "Address": "192.168.0.11"
+  },
+  "Logging": {
+    "Level": "INFO",
+    "FilePath": "ccu-jack.log"
+  },
+  "HTTP": {
+    "Port": 2121,
+    "PortTLS": 2122,
+    "CORSOrigins": [
+      "*"
+    ]
+  },
+  "MQTT": {
+    "Port": 1883,
+    "PortTLS": 8883,
+    "Bridge": {
+      "Enable": false,
+      "Address": "",
+      "Port": 1883,
+      "Username": "",
+      "Password": "",
+      "ClientID": "",
+      "CleanSession": true,
+      "Incoming": [],
+      "Outgoing": []
+    }
+  },
+  "BINRPC": {
+    "Port": 2123
+  },
+  "Certificates": {
+    "AutoGenerate": true,
+    "CACertFile": "cacert.pem",
+    "CAKeyFile": "cacert.key",
+    "ServerCertFile": "svrcert.pem",
+    "ServerKeyFile": "svrcert.key"
+  },
+  "Users": {},
+  "VirtualDevices": {
+    "Enable": false,
+    "NextSerialNo": 0,
+    "Devices": {}
+  }
+}
+```
+
+Folgende zwei Optionen müssen mindestens vor dem ersten Start angepasst werden. Die IP-Adresse der CCU muss mit der Option `CCU.Address` gesetzt werden. Die IP-Adresse des Rechners, auf dem der CCU-Jack gestartet wird, muss mit der Option `Host.Address` gesetzt werden. Beide Optionen können auf `127.0.0.1` gesetzt werden, wenn der CCU-Jack direkt auf der CCU gestartet wird.
+
+Log-Meldungen werden auf der Fehlerausgabe (STDERR) oder in die mit der Option `Logging.FilePath` angegebenen Datei ausgegeben, wenn sie mindestens die mit der Option `Logging.Level` gesetzte Dringlichkeit (OFF, ERROR, WARNING, INFO, DEBUG oder TRACE) besitzen.
