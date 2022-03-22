@@ -1,10 +1,11 @@
 # MQTT-Brücke (-Bridge) zu anderen Servern
 
 Der CCU-Jack kann eine Verbindung zu anderen MQTT-Servern bzw. anderen CCUs mit installiertem CCU-Jack aufbauen. Dies ermöglicht vielfältige Anwendungsmöglichkeiten:
-* Senden aller Wertänderungen von allen oder bestimmten CCU-Datenpunkte an einen externen MQTT-Server 
-* Empfang von Steuersignalen von einem externen MQTT-Server 
-* Direkte Kopplung von zwei oder mehr CCUs
-* Kopplung von zwei oder mehr CCUs über einen zentralen MQTT-Server
+
+- Senden aller Wertänderungen von allen oder bestimmten CCU-Datenpunkte an einen externen MQTT-Server
+- Empfang von Steuersignalen von einem externen MQTT-Server
+- Direkte Kopplung von zwei oder mehr CCUs
+- Kopplung von zwei oder mehr CCUs über einen zentralen MQTT-Server
 
 Durch die virtuellen MQTT-Geräte des CCU-Jacks können beliebige MQTT-Nachrichten erzeugt werden und auch auf beliebige MQTT-Nachrichten reagiert werden. Die virtuellen Geräte können direkt in CCU-Programmen angesteuert und auch abgefragt werden.
 
@@ -14,17 +15,17 @@ Es kann nur eine Brücke zu **einem** anderen Server aufgebaut werden. Eine Vern
 
 Für die MQTT-Brücke müssen die Verbindung zu dem zweiten MQTT-Server, die eingehenden und die ausgehenden _Topics_ konfiguriert werden. Zurzeit erfolgt die Konfiguration in der Datei _ccu-jack.cfg_ (siehe dazu auch [Add-On Installationsdetails](AddOn-Installationsdetails) und [CCU-Dateitransfer und Konsolenzugriff](CCU-Dateitransfer-und-Konsolenzugriff)). Die Konfigurationsdatei darf nur geändert werden, wenn der CCU-Jack gestoppt ist.
 
-Konfigurationsoption | Bedeutung
--|-
-MQTT.Bridge.Enable | Ein- oder Ausschalten der MQTT-Brücke (true oder false)
-MQTT.Bridge.Address | IP-Adresse oder Host-Name des entfernten MQTT-Servers
-MQTT.Bridge.Port | Port des entfernten MQTT-Servers
-MQTT.Bridge.Username | Benutzername für den entfernten MQTT-Severs
-MQTT.Bridge.Password | Passwort für den entfernten MQTT-Severs
-MQTT.Bridge.ClientID | Identifizierung des lokalen MQTT-Clients
-MQTT.Bridge.CleanSession | Sitzungsdaten löschen (s.a. MQTT-Spezifikation)
-MQTT.Bridge.Incoming | Eingehende _Topics_ (siehe unten)
-MQTT.Bridge.Outgoing | Ausgehende _Topics_ (siehe unten)
+| Konfigurationsoption     | Bedeutung                                               |
+| ------------------------ | ------------------------------------------------------- |
+| MQTT.Bridge.Enable       | Ein- oder Ausschalten der MQTT-Brücke (true oder false) |
+| MQTT.Bridge.Address      | IP-Adresse oder Host-Name des entfernten MQTT-Servers   |
+| MQTT.Bridge.Port         | Port des entfernten MQTT-Servers                        |
+| MQTT.Bridge.Username     | Benutzername für den entfernten MQTT-Severs             |
+| MQTT.Bridge.Password     | Passwort für den entfernten MQTT-Severs                 |
+| MQTT.Bridge.ClientID     | Identifizierung des lokalen MQTT-Clients                |
+| MQTT.Bridge.CleanSession | Sitzungsdaten löschen (s.a. MQTT-Spezifikation)         |
+| MQTT.Bridge.Incoming     | Eingehende _Topics_ (siehe unten)                       |
+| MQTT.Bridge.Outgoing     | Ausgehende _Topics_ (siehe unten)                       |
 
 Dies ist ein Konfigurationsbeispiel. Es sind nur Optionen aufgelistet, die für die Konfiguration der MQTT-Brücke relevant sind:
 
@@ -35,6 +36,9 @@ Dies ist ein Konfigurationsbeispiel. Es sind nur Optionen aufgelistet, die für 
       "Enable": true,
       "Address": "192.168.0.100",
       "Port": 1883,
+      "UseTLS": false,
+      "CACertFile": "",
+      "Insecure": false,
       "Username": "Benutzername",
       "Password": "Passwort",
       "ClientID": "Haupt-CCU",
@@ -50,22 +54,40 @@ Dies ist ein Konfigurationsbeispiel. Es sind nur Optionen aufgelistet, die für 
 
 Mit den Konfigurationseigenschaften _MQTT.Bridge.Incoming_ und _MQTT.Bridge.Outgoing_ wird festgelegt, welche lokalen _Topics_ an den entfernten Server versendet und welche _Topics_ vom entfernten MQTT-Server empfangen werden sollen. Jeder Eintrag in _MQTT.Bridge.Incoming_ bzw. _Outgoing_ muss folgende Eigenschaften besitzen:
 
-Eigenschaft | Bedeutung
--|-
-Pattern | MQTT-Suchmuster (optional mit den Platzhaltern `#` und `+`)
-LocalPrefix | Lokales Präfix für die _Topics_
-RemotePrefix | Präfix für die _Topics_ vom entfernten MQTT-Server
-QoS | Quality-of-Service (0, 1, oder 2; s.a. MQTT-Spezifikation)
+| Eigenschaft  | Bedeutung                                                   |
+| ------------ | ----------------------------------------------------------- |
+| Pattern      | MQTT-Suchmuster (optional mit den Platzhaltern `#` und `+`) |
+| LocalPrefix  | Lokales Präfix für die _Topics_                             |
+| RemotePrefix | Präfix für die _Topics_ vom entfernten MQTT-Server          |
+| QoS          | Quality-of-Service (0, 1, oder 2; s.a. MQTT-Spezifikation)  |
 
-Eingehende _Topics_ werden wie folgt behandelt: 
+Eingehende _Topics_ werden wie folgt behandelt:
 
 Auf dem entfernten MQTT-Server wird das _Topic_ aus den Eigenschaften `RemotePrefix` und `Pattern` zusammengesetzt und abonniert. Bei der Übertragung wird das `RemotePrefix` durch das `LocalPrefix` ersetzt. Auf dem lokalen MQTT-Server wird nun die MQTT-Nachricht mit dem geänderten _Topic_ publiziert.
 
-Ausgehende _Topics_ werden wie folgt behandelt: 
+Ausgehende _Topics_ werden wie folgt behandelt:
 
 Auf dem lokalen MQTT-Server wird das _Topic_ aus den Eigenschaften `LocalPrefix` und `Pattern` zusammengesetzt und abonniert. Bei der Übertragung wird das `LocalPrefix` durch das `RemotePrefix` ersetzt. Auf dem entfernten MQTT-Server wird nun die MQTT-Nachricht mit dem geänderten _Topic_ publiziert.
 
 Die eingehenden und ausgehenden _Topics_ dürfen sich nicht überlappen, da ansonsten eine MQTT-Nachricht unendlich zwischen den Servern hin und her geschickt wird.
+
+### Gesicherte Verbindung mit TLS
+
+Für eine gesicherte Verbindung sind zusätzlich folgende Konfigurationsoptionen zu setzen:
+
+```json
+{
+  ...
+      "UseTLS": true,
+      "CACertFile": "/path/to/cacerts.pem",
+      "Insecure": false,
+  ...
+}
+```
+
+Für eine gesicherte Verbindung zu einer entfernten CCU mit installiertem CCU-Jack muss die Datei `/etc/config/server.pem` der entfernten CCU auf die lokale CCU kopiert werden (z.B. nach `/usr/local/addons/ccu-jack`) und mit der Option `CACertFile` referenziert werden.
+
+Die Überprüfung des Server-Zertifikats kann für Testzwecke durch Setzen der Option `"Insecure": true` temporär deaktiviert werden.
 
 ## Beispiel
 
@@ -73,8 +95,7 @@ Im folgenden Konfigurationsbeispiel werden alle _Topics_ einer zweiten CCU abonn
 
 ```json
 {
-  "MQTT": {
-    "Bridge": {
+  ...
       "Incoming": [
         {
           "Pattern": "#",
@@ -91,8 +112,6 @@ Im folgenden Konfigurationsbeispiel werden alle _Topics_ einer zweiten CCU abonn
           "QoS": 0
         }
       ]
-    }
-  }
+  ...
 }
 ```
-
