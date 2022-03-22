@@ -23,6 +23,7 @@
 * Anwendungsbeispiele
   * [CURL-Beispiele für die REST-API](CURL)
   * [Anbindung einer WLAN-Steckdose mit Tasmota-Firmware](Anbindung-Tasmota)
+  * [Anbindung eines Shelly-Dimmers](Anbindung-Shelly)
   * [Geräte-Surrogate für physische Geräte anderer CCUs](Geräte-Surrogate)
   * [Android-Apps](Android-Apps)
 * [Unterstützung bei Problemen](Unterstützung)
