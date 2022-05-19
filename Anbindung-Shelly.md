@@ -77,9 +77,15 @@ Bei Kanal 10 handelt es sich um einen Schaltaktor. Er ist folgendermaßen zu kon
 
 ![Shelly EM3 Schaltaktor](media/shelly-em3-switch.png)
 
-Liste der Topics für den Kanal 9 (Schaltaktor):
+Liste der Topics für den Kanal 10 (Schaltaktor):
 
 Parameter | Topic
 ----------|------
 COMMAND_TOPIC | shellies/shellyem3-_Seriennr._/relay/0/command
 FEEDBACK_TOPIC | shellies/shellyem3-_Seriennr._/relay/0
+
+Die Geräteoberfläche sieht dann in der CCU folgndermaßen aus:
+
+![Shelly EM3 Gerätebedienung](media/shelly-em3-virtdev-3.png)
+
+Hinweis: Alle analogen Eingänge werden mit der Beteichnung _Eingangsspannung_ angezeigt, bzw. der Kanalparameter heißt immer _VOLTAGE_. Dies ist dadurch bedingt, dass die virtuellen Kanäle von einem realen HmIP-MIO16-PCB abgeleitet wurden. Dadurch wird die höchste Kompatibilität zur CCU-Software erreicht.
