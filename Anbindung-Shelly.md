@@ -36,6 +36,8 @@ Der virtuelle Kanal ist auf der CCU folgendermaßen einzustellen:
 | EXTRACTOR      | _TEMPLATE_                                                                   |                                                               |
 | REGEXP_GROUP   | 0                                                                            | Nicht relevant                                                |
 
+Die Geräteoberfläche in der CCU entspricht der eines realen HM-Dimmers.
+
 ## Anbindung Shelly EM3
 
 Sobald sich der Shelly EM3 mit dem eingebetteten MQTT-Server des CCU-Jacks verbunden hat, sollten Nachrichten auf folgenden MQTT-Topics auftauchen:
@@ -84,8 +86,8 @@ Parameter | Topic
 COMMAND_TOPIC | shellies/shellyem3-_Seriennr._/relay/0/command
 FEEDBACK_TOPIC | shellies/shellyem3-_Seriennr._/relay/0
 
-Die Geräteoberfläche sieht dann in der CCU folgndermaßen aus:
+Die Geräteoberfläche sieht dann in der CCU folgendermaßen aus:
 
 ![Shelly EM3 Gerätebedienung](media/shelly-em3-virtdev-3.png)
 
-Hinweis: Alle analogen Eingänge werden mit der Beteichnung _Eingangsspannung_ angezeigt, bzw. der Kanalparameter heißt immer _VOLTAGE_. Dies ist dadurch bedingt, dass die virtuellen Kanäle von einem realen HmIP-MIO16-PCB abgeleitet wurden. Dadurch wird die höchste Kompatibilität zur CCU-Software erreicht.
+Hinweis: Alle analogen Eingänge werden mit der Bezeichnung _Eingangsspannung_ angezeigt, bzw. der Kanalparameter heißt immer _VOLTAGE_. Dies ist dadurch bedingt, dass die virtuellen Kanäle von einem realen HmIP-MIO16-PCB abgeleitet wurden. Dadurch wird die höchste Kompatibilität zur CCU-Software erreicht.
