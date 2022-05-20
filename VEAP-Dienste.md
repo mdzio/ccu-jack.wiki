@@ -32,6 +32,7 @@ GET /boolean_datapoint/~pv?format=simple | true
 GET /string_datapoint/~pv?format=simple | ABC abc
 
 ### ExgData-Dienst
+(ab V2.2.0)
 
 Mit Hilfe des ExgData-Dienstes ("exchange data") ist es möglich mehrere Anfragen zum Setzen und Lesen von Datenpunkten zu bündeln. Der Dienst ist unter dem Pfad `/~exgdata` mit der HTTP-Methode `PUT` erreichbar.
 
