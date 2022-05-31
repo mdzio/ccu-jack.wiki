@@ -121,7 +121,7 @@ Für reguläre Ausdrücke werden die üblichen Operatoren und Zeichenklassen unt
 
 ### MQTT-Analogwertempfänger        
 
-Der MQTT-Analogwertempfänger extrahiert aus der MQTT-Payload eine als Text übertragene Zahl und stellt sie als Analogwert der CCU zur Verfügung. Diese kann optional ein . (Punkt) als Dezimaltrennzeichen enthalten. Falls die Zahl nicht extrahiert werden kann, so wird der Status vom Analogwert auf _Überlauf_ gesetzt.
+Der MQTT-Analogwertempfänger extrahiert aus der MQTT-Payload eine als Text übertragene Zahl und stellt sie als Analogwert der CCU zur Verfügung. Diese kann optional ein . (Punkt) als Dezimaltrennzeichen enthalten. Falls die Zahl nicht extrahiert werden kann, so wird der Status des Analogwerts auf _Überlauf_ gesetzt.
 
 Liste der Einstellungsparameter:
 
@@ -145,7 +145,7 @@ TEMPLATE  | `{{(parseJSON .).a.b.c}}` | 0       | {"a":{"b":{"c":55.5}}}        
 
 Für reguläre Ausdrücke werden die üblichen Operatoren und Zeichenklassen unterstützt. Weitere Informationen sind in der [Spezifikation](https://github.com/google/re2/wiki/Syntax) zu finden.
 
-Informationen zur Methode `TEMPLATE` sind zurzeit nur in der zugehörigen [Entwicklerdokumentation](https://pkg.go.dev/text/template) zu finden. Folgende zusätzliche Funktionen stehen zur Verfügung: `parseJSON`, `round`.
+Das Extrahieren von Werten aus der MQTT-Payload mit Hilfe der `TEMPLATE`-Methode ist [weiter unten](#vorlagen-für-die-ein-ausgabe-von-werten) beschrieben.
 
 ### MQTT-Fenster-/Türkontakt (ab v2.0.47)
 
@@ -178,9 +178,7 @@ PATTERN           | siehe MQTT Analogwertempfänger (Optional)
 EXTRACTOR         | siehe MQTT Analogwertempfänger (Optional)
 REGEXP_GROUP      | siehe MQTT Analogwertempfänger (Optional)
 
-#### Vorlage für die Erstellung der MQTT-Payload
-
-Im Einstellungsparameter `TEMPLATE` wird die Vorlage für die Erstellung der MQTT-Payload angegeben. In den folgenden Beispielen wird ein zu sendender Dimmwert von 55,5% und RANGE_MIN=0 und RANGE_MAX=100,0 angenommen.
+Im Kanalparameter `TEMPLATE` wird die Vorlage für die Erstellung der MQTT-Payload angegeben. In den folgenden Beispielen wird ein zu sendender Dimmwert von 55,5% und RANGE_MIN=0 und RANGE_MAX=100,0 angenommen.
 
 TEMPLATE                | Ausgabe
 ------------------------|------------------------------------------------
@@ -188,4 +186,53 @@ TEMPLATE                | Ausgabe
 `{{.\|round}}`          | 56
 `{"brightness":{{.}}}`  | {"brightness":55.5}
 
-Weitere Informationen sind zurzeit nur in der zugehörigen [Entwicklerdokumentation](https://pkg.go.dev/text/template) zu finden. Folgende zusätzliche Funktionen stehen zur Verfügung: `parseJSON` (nur für den Empfang sinnvoll), `round`.
+Die Generierung der Payload mit Hilfe des `TEMPLATE`-Parameters ist [weiter unten](#vorlagen-für-die-ein-ausgabe-von-werten) näher beschrieben.
+
+# Vorlagen für die Ein-/Ausgabe von Werten
+
+Mit Hilfe von Vorlagen bzw. Templates kann aus einem Zahlenwert eine MQTT-Payload generiert werden (z.B. als Ausgabe für den MQTT-Dimmer) oder eine MQTT-Payload in eine Zahl umgewandelt werden (z.B. als Eingabe für den MQTT-Analogwertempfänger). Funktionsweise und Aufbau der Templates sind in der zugehörigen [Entwicklerdokumentation](https://pkg.go.dev/text/template) beschrieben.
+
+Folgende zusätzliche Funktionen stehen zur Verfügung:
+
+Funktion      | Argumente                   | Beschreibung
+--------------|-----------------------------|-----------------------------------------------------------
+`parseJSON`   | Text                        | Der Text wird in ein JSON-Objekt umgewandelt.
+`round`       | Zahl                        | Die Zahl wird zur nächstliegenden Ganzzahl gerundet.
+`contains`    | Text Suchtext               | Es wird geprüft, ob der Suchtext im Text enthalten ist.
+`fields`      | Text                        | Der Text wird anhand der Leerräume zerlegt.
+`split`       | Text Trenntext              | Der Text wird anhand des Trenntextes zerlegt.
+`toLower`     | Text                        | Der Text wird in Kleinbuchstaben umgewandelt.
+`toUpper`     | Text                        | Der Text wird in Großbuchstaben umgewandelt.
+`trimSpace`   | Text                        | Leerraum vor und hinter dem Text wird entfernt.
+
+## Ausgabe eines Wertes
+
+Beispiele:
+
+Template | Eingabe | Ausgabe
+---------|---------|---------------
+{{if eq . 0.0}}{"turn":"off"}{{else}}{"brightness":{{.}},"turn":"on"}{{end}} | 0.0 | {"turn":"off"}
+wie oben | 42.0 | {"brightness":42}
+{{.}} | 55.5 | 55.5
+{{.\|round}} | 55.5 | 56
+{"brightness":{{.}}}  | 55.5 | {"brightness":55.5}
+
+## Einlesen eines Wertes
+
+Für das Einlesen eines Wertes aus der MQTT-Payload muss das konfigurierte Template eine Zahl generieren. 
+
+Beispiele:
+
+Template | Eingabe | Ausgabe
+---------|---------|---------------
+{{with parseJSON .}}{{if .ison}}{{.brightness}}{{else}}0{{end}}{{end}} | {"brightness":21,"ison":false} | 0.0
+wie oben | {"brightness":42,"ison":true} | 42.0
+{{if contains . "b"}}1{{else}}0{{end}} | abc | 1.0
+wie oben | def | 0.0
+{{index (fields .) 1 }} | 1 2 3 | 2.0
+{{index (split . ",") 2 }} | 1,2,3 | 3.0
+{{if eq (toLower .) "abc"}}1{{else}}0{{end}} | aBC | 1.0
+{{if eq (toUpper .) "ABC"}}1{{else}}0{{end}} | Abc | 1.0
+{{if eq (trimSpace .) "abc"}}1{{else}}0{{end}} | _Leerraum_ abc _Leerraum_ | 1.0
+{{slice . 0 2}}{{slice . 3 5}} | 14:23 | 1423.0
+wie oben | 00:01 | 1.0
