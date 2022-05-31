@@ -211,11 +211,11 @@ Beispiele:
 
 Template | Eingabe | Ausgabe
 ---------|---------|---------------
-{{if eq . 0.0}}{"turn":"off"}{{else}}{"brightness":{{.}},"turn":"on"}{{end}} | 0.0 | {"turn":"off"}
-wie oben | 42.0 | {"brightness":42}
-{{.}} | 55.5 | 55.5
-{{.\|round}} | 55.5 | 56
-{"brightness":{{.}}}  | 55.5 | {"brightness":55.5}
+{{if eq . 0.0}}{"turn":"off"}{{else}}{"brightness":{{.}},"turn":"on"}{{end}} | 0,0 | {"turn":"off"}
+wie oben | 42,0 | {"brightness":42}
+{{.}} | 55,5 | 55.5
+{{.\|round}} | 55,5 | 56
+{"brightness":{{.}}}  | 55,5 | {"brightness":55.5}
 
 ## Einlesen eines Wertes
 
@@ -225,14 +225,14 @@ Beispiele:
 
 Template | Eingabe | Ausgabe
 ---------|---------|---------------
-{{with parseJSON .}}{{if .ison}}{{.brightness}}{{else}}0{{end}}{{end}} | {"brightness":21,"ison":false} | 0.0
-wie oben | {"brightness":42,"ison":true} | 42.0
-{{if contains . "b"}}1{{else}}0{{end}} | abc | 1.0
-wie oben | def | 0.0
-{{index (fields .) 1 }} | 1 2 3 | 2.0
-{{index (split . ",") 2 }} | 1,2,3 | 3.0
-{{if eq (toLower .) "abc"}}1{{else}}0{{end}} | aBC | 1.0
-{{if eq (toUpper .) "ABC"}}1{{else}}0{{end}} | Abc | 1.0
-{{if eq (trimSpace .) "abc"}}1{{else}}0{{end}} | _Leerraum_ abc _Leerraum_ | 1.0
-{{slice . 0 2}}{{slice . 3 5}} | 14:23 | 1423.0
-wie oben | 00:01 | 1.0
+{{with parseJSON .}}{{if .ison}}{{.brightness}}{{else}}0{{end}}{{end}} | {"brightness":21,"ison":false} | 0,0
+wie oben | {"brightness":42,"ison":true} | 42,0
+{{if contains . "b"}}1{{else}}0{{end}} | abc | 1,0
+wie oben | def | 0,0
+{{index (fields .) 1 }} | 1 2 3 | 2,0
+{{index (split . ",") 2 }} | 1,2,3 | 3,0
+{{if eq (toLower .) "abc"}}1{{else}}0{{end}} | aBC | 1,0
+{{if eq (toUpper .) "ABC"}}1{{else}}0{{end}} | Abc | 1,0
+{{if eq (trimSpace .) "abc"}}1{{else}}0{{end}} | _Leerraum_ abc _Leerraum_ | 1,0
+{{slice . 0 2}}{{slice . 3 5}} | 14:23 | 1423,0
+wie oben | 00:01 | 1,0
