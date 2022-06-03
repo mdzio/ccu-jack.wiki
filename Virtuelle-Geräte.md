@@ -22,13 +22,13 @@ _Durch einen Fehler in der Web-UI der CCU können zwar die Zeichen `'` und `"` (
 
 Statische Geräte besitzen keine interne Logik und keine Einstellmöglichkeiten. Sie dienen dazu, zusätzliche Datenpunkte zu erschaffen, die über die MQTT- und REST-API des CCU-Jacks angesprochen werden können. Gleichzeitig können sie nahtlos in CCU-Programmen verwendet werden.
 
-Kanaltyp            | Ab Version | Funktion
---------------------|------------|-----------------------------------------------------
-Taster              | 2.0.11     | Taster (wie die virtuellen Taster in der CCU)
-Schaltaktor         | 2.0.11     | Schaltaktor (wie HM-LC-Sw1-Pl)
-Analogeingang       | 2.0.11     | Analogeingang (wie HmIP-MIO16-PCB Kanal 1, aber der Eingang kann zusätzlich von der CCU oder von extern _gesetzt_ werden)
-Tür-/Fensterkontakt | 2.0.47     | Tür-/Fensterkontakt (wie HM-Sec-SC-2)
-Dimmer              | demnächst  | Dimmer (wie HM-LC-Dim1TPBU-FM)
+| Kanaltyp            | Ab Version | Funktion                                                                                                                  |
+| ------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Taster              | 2.0.11     | Taster (wie die virtuellen Taster in der CCU)                                                                             |
+| Schaltaktor         | 2.0.11     | Schaltaktor (wie HM-LC-Sw1-Pl)                                                                                            |
+| Analogeingang       | 2.0.11     | Analogeingang (wie HmIP-MIO16-PCB Kanal 1, aber der Eingang kann zusätzlich von der CCU oder von extern _gesetzt_ werden) |
+| Tür-/Fensterkontakt | 2.0.47     | Tür-/Fensterkontakt (wie HM-Sec-SC-2)                                                                                     |
+| Dimmer              | demnächst  | Dimmer (wie HM-LC-Dim1TPBU-FM)                                                                                            |
 
 ## MQTT-Geräte (Senden und Empfangen von MQTT-Nachrichten)
 
@@ -45,15 +45,15 @@ Durch die weite Verbreitung des MQTT-Protokolls können eine Vielzahl an Geräte
 
 In der MQTT-Konfiguration der Geräte muss die CCU als MQTT-Server (bzw. Broker) eingetragen werden. Der MQTT-Port 1883 bzw. 8883 muss in der CCU-Firewall freigegeben sein. Die MQTT-Payload wird als Text in UTF-8-Kodierung behandelt. Auf der Diagnose-Seite des CCU-Jacks werden eventuelle Konfigurationsfehler angezeigt.
 
-Kanaltyp                         | Ab Version | Funktion
----------------------------------|------------|-----------------------------------------------------
-MQTT Sendetaster                 | 2.0.31     | Taster zum Senden von beliebigen MQTT-Nachrichten
-MQTT Empfangstaster              | 2.0.31     | Taster zum Empfangen von beliebigen MQTT-Nachrichten
-MQTT Schaltaktor                 | 2.0.31     | Schaltaktor zum Senden von MQTT-Nachrichten beim Ein- und Aussschalten
-MQTT Schaltaktor mit Rückmeldung | 2.0.31     | Zusätzlich wird der Status des Schaltaktors durch empfangene MQTT-Nachrichten aktualisiert.
-MQTT Analogwertempfänger         | 2.0.31     | Ein Zahlenwert wird aus der MQTT-Nachricht extrahiert und als Analogwert zur Verfügung gestellt.
-MQTT Fenster-/Türkontakt         | 2.0.47     | Fenster-/Türkontakt zum Empfangen von MQTT-Nachrichten
-MQTT Dimmer                      | demnächst  | Dimmer zum Senden und Empfangen von MQTT-Nachrichten mit einem Dimmwert (wie HM-LC-Dim1TPBU-FM)
+| Kanaltyp                         | Ab Version | Funktion                                                                                         |
+| -------------------------------- | ---------- | ------------------------------------------------------------------------------------------------ |
+| MQTT Sendetaster                 | 2.0.31     | Taster zum Senden von beliebigen MQTT-Nachrichten                                                |
+| MQTT Empfangstaster              | 2.0.31     | Taster zum Empfangen von beliebigen MQTT-Nachrichten                                             |
+| MQTT Schaltaktor                 | 2.0.31     | Schaltaktor zum Senden von MQTT-Nachrichten beim Ein- und Aussschalten                           |
+| MQTT Schaltaktor mit Rückmeldung | 2.0.31     | Zusätzlich wird der Status des Schaltaktors durch empfangene MQTT-Nachrichten aktualisiert.      |
+| MQTT Analogwertempfänger         | 2.0.31     | Ein Zahlenwert wird aus der MQTT-Nachricht extrahiert und als Analogwert zur Verfügung gestellt. |
+| MQTT Fenster-/Türkontakt         | 2.0.47     | Fenster-/Türkontakt zum Empfangen von MQTT-Nachrichten                                           |
+| MQTT Dimmer                      | demnächst  | Dimmer zum Senden und Empfangen von MQTT-Nachrichten mit einem Dimmwert (wie HM-LC-Dim1TPBU-FM)  |
 
 ### MQTT-Sendetaster
 
@@ -61,14 +61,14 @@ Der MQTT-Sendetaster sendet konfigurierbare MQTT-Nachrichten.
 
 Liste der Einstellungsparameter:
 
-Name              | Bedeutung
-------------------|-------------------------------------------------------------------------------
-SHORT_TOPIC       | MQTT-Topic für einen kurzen Tastendruck
-SHORT_PAYLOAD     | MQTT-Payload für einen kurzen Tastendruck
-SHORT_RETAIN      | Der MQTT-Server soll die zuletzt gesendete Nachricht speichern.
-LONG_TOPIC        | s.o., für langen Tastendruck
-LONG_PAYLOAD      | s.o., für langen Tastendruck
-LONG_RETAIN       | s.o., für langen Tastendruck
+| Name          | Bedeutung                                                       |
+| ------------- | --------------------------------------------------------------- |
+| SHORT_TOPIC   | MQTT-Topic für einen kurzen Tastendruck                         |
+| SHORT_PAYLOAD | MQTT-Payload für einen kurzen Tastendruck                       |
+| SHORT_RETAIN  | Der MQTT-Server soll die zuletzt gesendete Nachricht speichern. |
+| LONG_TOPIC    | s.o., für langen Tastendruck                                    |
+| LONG_PAYLOAD  | s.o., für langen Tastendruck                                    |
+| LONG_RETAIN   | s.o., für langen Tastendruck                                    |
 
 ### MQTT-Empfangstaster
 
@@ -93,12 +93,12 @@ MQTT-Schaltaktor sendet beim Ein- oder Ausschalten jeweils eine MQTT-Nachricht.
 
 Liste der Einstellungsparameter:
 
-Name              | Bedeutung
-------------------|-------------------------------------------------------------------------------
-TOPIC             | MQTT-Topic für das Ein- oder Ausschalten
-RETAIN            | Der MQTT-Server soll die zuletzt gesendete Nachricht speichern.
-ON_PAYLOAD        | MQTT-Payload für das Einschalten
-OFF_PAYLOAD       | MQTT-Payload für das Ausschalten
+| Name        | Bedeutung                                                       |
+| ----------- | --------------------------------------------------------------- |
+| TOPIC       | MQTT-Topic für das Ein- oder Ausschalten                        |
+| RETAIN      | Der MQTT-Server soll die zuletzt gesendete Nachricht speichern. |
+| ON_PAYLOAD  | MQTT-Payload für das Einschalten                                |
+| OFF_PAYLOAD | MQTT-Payload für das Ausschalten                                |
 
 ### MQTT-Schaltaktor mit Rückmeldung
 
@@ -134,14 +134,14 @@ REGEXP_GROUP      | Nummer der zu verwendenden Gruppe des regulären Ausdrucks, 
 
 Beispiele:
 
-EXTRACTOR | PATTERN             | REGEXP_GROUP  | MQTT-Payload                   | Extrahierter Zahlenwert | Bemerkungen
-----------|---------------------|---------------|--------------------------------|-------------------------|--------------------
-BEFORE    | `cm`                | 0             | 100 l 52 cm                    | 52,0                    | REGEXP_GROUP ist egal.
-AFTER     | `Vcc`               | 0             | { "Vcc": 3.3, "Version": 2.2 } | 3,3                     | REGEXP_GROUP ist egal. 
-REGEXP    | `(\S+) (\S+) (\S+)` | 1             | 123 543.31 21.3                | 123,0                   | 1. Zahl wird extrahiert.
-REGEXP    | `(\S+) (\S+) (\S+)` | 2             | 123 543.31 21.3                | 543,31                  | 2. Zahl wird extrahiert.
-ALL       |                     | 0             |      -7.                       | -7,0                    | REGEXP_GROUP und PATTERN sind egal. 
-TEMPLATE  | `{{(parseJSON .).a.b.c}}` | 0       | {"a":{"b":{"c":55.5}}}         | 55,5                    | REGEXP_GROUP ist egal.
+| EXTRACTOR | PATTERN                   | REGEXP_GROUP | MQTT-Payload                   | Extrahierter Zahlenwert | Bemerkungen                         |
+| --------- | ------------------------- | ------------ | ------------------------------ | ----------------------- | ----------------------------------- |
+| BEFORE    | `cm`                      | 0            | 100 l 52 cm                    | 52,0                    | REGEXP_GROUP ist egal.              |
+| AFTER     | `Vcc`                     | 0            | { "Vcc": 3.3, "Version": 2.2 } | 3,3                     | REGEXP_GROUP ist egal.              |
+| REGEXP    | `(\S+) (\S+) (\S+)`       | 1            | 123 543.31 21.3                | 123,0                   | 1. Zahl wird extrahiert.            |
+| REGEXP    | `(\S+) (\S+) (\S+)`       | 2            | 123 543.31 21.3                | 543,31                  | 2. Zahl wird extrahiert.            |
+| ALL       |                           | 0            | -7.                            | -7,0                    | REGEXP_GROUP und PATTERN sind egal. |
+| TEMPLATE  | `{{(parseJSON .).a.b.c}}` | 0            | {"a":{"b":{"c":55.5}}}         | 55,5                    | REGEXP_GROUP ist egal.              |
 
 Für reguläre Ausdrücke werden die üblichen Operatoren und Zeichenklassen unterstützt. Weitere Informationen sind in der [Spezifikation](https://github.com/google/re2/wiki/Syntax) zu finden.
 
@@ -166,25 +166,25 @@ Mit dem MQTT-Dimmer kann ein Analogwert/Zahlenwert per MQTT gesendet werden. Der
 
 Liste der Einstellungsparameter:
 
-Name              | Bedeutung
-------------------|-------------------------------------------------------------------------------
-RANGE_MIN         | Gerätewert für Dimmwert 0%
-RANGE_MAX         | Gerätewert für Dimmwert 100%
-COMMAND_TOPIC     | MQTT-Topic für das Setzen des Dimmwertes
-RETAIN            | Der MQTT-Server soll die zuletzt gesendete Nachricht speichern.
-TEMPLATE          | Vorlage für die Erstellung der MQTT-Payload
-FEEDBACK_TOPIC    | MQTT-Topic für die Rückmeldung des tatsächlichen Dimmwerts. Die Platzhalter + und # werden unterstützt. (Optional)
-PATTERN           | siehe MQTT Analogwertempfänger (Optional)
-EXTRACTOR         | siehe MQTT Analogwertempfänger (Optional)
-REGEXP_GROUP      | siehe MQTT Analogwertempfänger (Optional)
+| Name           | Bedeutung                                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------------ |
+| RANGE_MIN      | Gerätewert für Dimmwert 0%                                                                                         |
+| RANGE_MAX      | Gerätewert für Dimmwert 100%                                                                                       |
+| COMMAND_TOPIC  | MQTT-Topic für das Setzen des Dimmwertes                                                                           |
+| RETAIN         | Der MQTT-Server soll die zuletzt gesendete Nachricht speichern.                                                    |
+| TEMPLATE       | Vorlage für die Erstellung der MQTT-Payload                                                                        |
+| FEEDBACK_TOPIC | MQTT-Topic für die Rückmeldung des tatsächlichen Dimmwerts. Die Platzhalter + und # werden unterstützt. (Optional) |
+| PATTERN        | siehe MQTT Analogwertempfänger (Optional)                                                                          |
+| EXTRACTOR      | siehe MQTT Analogwertempfänger (Optional)                                                                          |
+| REGEXP_GROUP   | siehe MQTT Analogwertempfänger (Optional)                                                                          |
 
 Im Kanalparameter `TEMPLATE` wird die Vorlage für die Erstellung der MQTT-Payload angegeben. In den folgenden Beispielen wird ein zu sendender Dimmwert von 55,5% und RANGE_MIN=0 und RANGE_MAX=100,0 angenommen.
 
-TEMPLATE                | Ausgabe
-------------------------|------------------------------------------------
-`{{.}}`                 | 55.5
-`{{.\|round}}`          | 56
-`{"brightness":{{.}}}`  | {"brightness":55.5}
+| TEMPLATE               | Ausgabe             |
+| ---------------------- | ------------------- |
+| `{{.}}`                | 55.5                |
+| `{{.\|round}}`         | 56                  |
+| `{"brightness":{{.}}}` | {"brightness":55.5} |
 
 Die Generierung der Payload mit Hilfe des `TEMPLATE`-Parameters ist [weiter unten](#vorlagen-für-die-ein-ausgabe-von-werten) näher beschrieben.
 
@@ -194,28 +194,28 @@ Mit Hilfe von Vorlagen bzw. Templates kann aus einem Zahlenwert eine MQTT-Payloa
 
 Folgende zusätzliche Funktionen stehen zur Verfügung:
 
-Funktion      | Argumente                   | Beschreibung
---------------|-----------------------------|-----------------------------------------------------------
-`parseJSON`   | Text                        | Der Text wird in ein JSON-Objekt umgewandelt.
-`round`       | Zahl                        | Die Zahl wird zur nächstliegenden Ganzzahl gerundet.
-`contains`    | Text Suchtext               | Es wird geprüft, ob der Suchtext im Text enthalten ist.
-`fields`      | Text                        | Der Text wird anhand der Leerräume zerlegt.
-`split`       | Text Trenntext              | Der Text wird anhand des Trenntextes zerlegt.
-`toLower`     | Text                        | Der Text wird in Kleinbuchstaben umgewandelt.
-`toUpper`     | Text                        | Der Text wird in Großbuchstaben umgewandelt.
-`trimSpace`   | Text                        | Leerraum vor und hinter dem Text wird entfernt.
+| Funktion    | Argumente      | Beschreibung                                            | ab Version |
+| ----------- | -------------- | ------------------------------------------------------- | ---------- |
+| `parseJSON` | Text           | Der Text wird in ein JSON-Objekt umgewandelt.           |            |
+| `round`     | Zahl           | Die Zahl wird zur nächstliegenden Ganzzahl gerundet.    |            |
+| `contains`  | Text Suchtext  | Es wird geprüft, ob der Suchtext im Text enthalten ist. | v2.2.1     |
+| `fields`    | Text           | Der Text wird anhand der Leerräume zerlegt.             | v2.2.1     |
+| `split`     | Text Trenntext | Der Text wird anhand des Trenntextes zerlegt.           | v2.2.1     |
+| `toLower`   | Text           | Der Text wird in Kleinbuchstaben umgewandelt.           | v2.2.1     |
+| `toUpper`   | Text           | Der Text wird in Großbuchstaben umgewandelt.            | v2.2.1     |
+| `trimSpace` | Text           | Leerraum vor und hinter dem Text wird entfernt.         | v2.2.1     |
 
 ## Ausgabe eines Wertes
 
 Beispiele:
 
-Template | Eingabe | Ausgabe
----------|---------|---------------
-{{if eq . 0.0}}{"turn":"off"}{{else}}{"brightness":{{.}},"turn":"on"}{{end}} | 0,0 | {"turn":"off"}
-wie oben | 42,0 | {"brightness":42}
-{{.}} | 55,5 | 55.5
-{{.\|round}} | 55,5 | 56
-{"brightness":{{.}}}  | 55,5 | {"brightness":55.5}
+| Template                                                                     | Eingabe | Ausgabe             |
+| ---------------------------------------------------------------------------- | ------- | ------------------- |
+| {{if eq . 0.0}}{"turn":"off"}{{else}}{"brightness":{{.}},"turn":"on"}{{end}} | 0,0     | {"turn":"off"}      |
+| wie oben                                                                     | 42,0    | {"brightness":42}   |
+| {{.}}                                                                        | 55,5    | 55.5                |
+| {{.\|round}}                                                                 | 55,5    | 56                  |
+| {"brightness":{{.}}}                                                         | 55,5    | {"brightness":55.5} |
 
 ## Einlesen eines Wertes
 
@@ -223,16 +223,16 @@ Für das Einlesen eines Wertes aus der MQTT-Payload muss das konfigurierte Templ
 
 Beispiele:
 
-Template | Eingabe | Ausgabe
----------|---------|---------------
-{{with parseJSON .}}{{if .ison}}{{.brightness}}{{else}}0{{end}}{{end}} | {"brightness":21,"ison":false} | 0,0
-wie oben | {"brightness":42,"ison":true} | 42,0
-{{if contains . "b"}}1{{else}}0{{end}} | abc | 1,0
-wie oben | def | 0,0
-{{index (fields .) 1 }} | 1 2 3 | 2,0
-{{index (split . ",") 2 }} | 1,2,3 | 3,0
-{{if eq (toLower .) "abc"}}1{{else}}0{{end}} | aBC | 1,0
-{{if eq (toUpper .) "ABC"}}1{{else}}0{{end}} | Abc | 1,0
-{{if eq (trimSpace .) "abc"}}1{{else}}0{{end}} | _Leerraum_ abc _Leerraum_ | 1,0
-{{slice . 0 2}}{{slice . 3 5}} | 14:23 | 1423,0
-wie oben | 00:01 | 1,0
+| Template                                                               | Eingabe                        | Ausgabe |
+| ---------------------------------------------------------------------- | ------------------------------ | ------- |
+| {{with parseJSON .}}{{if .ison}}{{.brightness}}{{else}}0{{end}}{{end}} | {"brightness":21,"ison":false} | 0,0     |
+| wie oben                                                               | {"brightness":42,"ison":true}  | 42,0    |
+| {{if contains . "b"}}1{{else}}0{{end}}                                 | abc                            | 1,0     |
+| wie oben                                                               | def                            | 0,0     |
+| {{index (fields .) 1 }}                                                | 1 2 3                          | 2,0     |
+| {{index (split . ",") 2 }}                                             | 1,2,3                          | 3,0     |
+| {{if eq (toLower .) "abc"}}1{{else}}0{{end}}                           | aBC                            | 1,0     |
+| {{if eq (toUpper .) "ABC"}}1{{else}}0{{end}}                           | Abc                            | 1,0     |
+| {{if eq (trimSpace .) "abc"}}1{{else}}0{{end}}                         | _Leerraum_ abc _Leerraum_      | 1,0     |
+| {{slice . 0 2}}{{slice . 3 5}}                                         | 14:23                          | 1423,0  |
+| wie oben                                                               | 00:01                          | 1,0     |
