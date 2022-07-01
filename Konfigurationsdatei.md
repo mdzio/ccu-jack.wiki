@@ -32,10 +32,12 @@ Beispielkonfigurationsdatei:
   "MQTT": {
     "Port": 1883,
     "PortTLS": 8883,
+    "BufferSize": 0,
     "Bridge": {
       "Enable": false,
       "Address": "",
       "Port": 1883,
+      "BufferSize": 0,
       "UseTLS": false,
       "CACertFile": "",
       "Insecure": false,
@@ -69,3 +71,5 @@ Beispielkonfigurationsdatei:
 Folgende zwei Optionen müssen mindestens vor dem ersten Start angepasst werden. Die IP-Adresse der CCU muss mit der Option `CCU.Address` gesetzt werden. Die IP-Adresse des Rechners, auf dem der CCU-Jack gestartet wird, muss mit der Option `Host.Address` gesetzt werden. Beide Optionen können auf `127.0.0.1` gesetzt werden, wenn der CCU-Jack direkt auf der CCU gestartet wird.
 
 Log-Meldungen werden auf der Fehlerausgabe (STDERR) oder in die mit der Option `Logging.FilePath` angegebenen Datei ausgegeben, wenn sie mindestens die mit der Option `Logging.Level` gesetzte Dringlichkeit (OFF, ERROR, WARNING, INFO, DEBUG oder TRACE) besitzen.
+
+`MQTT.BufferSize` und `MQTT.Bridge.BufferSize` beeinflussen die maximal mögliche Größe der MQTT-Payload (Einheit: Bytes). Wenn kein Wert gesetzt ist (0), dann werden automatisch 262144 Bytes verwendet.
