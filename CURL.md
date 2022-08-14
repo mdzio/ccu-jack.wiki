@@ -271,7 +271,7 @@ Antwort:
       "title": "Türzustand Terrasse"
     },
     {
-      "rel": "service",
+      "rel": "~service",
       "href": "~pv",
       "title": "PV Service"
     }
