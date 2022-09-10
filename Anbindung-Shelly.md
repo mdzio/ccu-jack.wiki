@@ -14,7 +14,15 @@ Für die Shelly-Geräte sollte noch ein separater Benutzer im CCU-Jack angelegt 
 
 ## Allgemeine Konfiguration der Shelly-Geräte
 
-Auf anzubindenden Shelly-Geräten ist der CCU-Jack als MQTT-Server einzustellen. Die Cloud-Funktionalität der Geräte wird dadurch deaktiviert. Als Adresse muss die IP-Adresse der CCU eingetragen werden:
+Auf anzubindenden Shelly-Geräten ist der CCU-Jack als MQTT-Server einzustellen. Falls es sich nicht um ein Shelly **Pro** oder **Plus** handelt, wird die Cloud-Funktionalität des Gerätes deaktiviert. Als Adresse muss die IP-Adresse der CCU eingetragen werden.
+
+MQTT-Konfiguration eines Shellies **Pro** oder **Plus**:
+
+_Generic status update over MQTT_ muss aktiviert melden. Das MQTT-Präfix kann bei Bedarf angepasst werden.
+
+![Allgemeine Shelly-Konfiguration Plus](media/shelly-pro-mqtt.png)
+
+MQTT-Konfiguration eines Shellies der ersten Generation:
 
 ![Allgemeine Shelly-Konfiguration](media/shelly-common.png)
 
@@ -62,32 +70,58 @@ Die Kanäle 1 bis 9 müssen folgendermaßen konfiguriert werden:
 
 Liste der Topics für die Kanäle 1 bis 9:
 
-Kanal | Topic
-------|------
-Wirkleistung Phase 1 | shellies/shellyem3-_Seriennr._/emeter/0/power
-Blindleistung Phase 1 | shellies/shellyem3-_Seriennr._/emeter/0/reactive_power
-Spannung Phase 1 | shellies/shellyem3-_Seriennr._/emeter/0/voltage
-Wirkleistung Phase 2 | shellies/shellyem3-_Seriennr._/emeter/1/power
-Blindleistung Phase 2 | shellies/shellyem3-_Seriennr._/emeter/1/reactive_power
-Spannung Phase 2 | shellies/shellyem3-_Seriennr._/emeter/1/voltage
-Wirkleistung Phase 3 | shellies/shellyem3-_Seriennr._/emeter/2/power
-Blindleistung Phase 3 | shellies/shellyem3-_Seriennr._/emeter/2/reactive_power
-Spannung Phase 3 | shellies/shellyem3-_Seriennr._/emeter/2/voltage
+| Kanal                 | Topic                                                  |
+| --------------------- | ------------------------------------------------------ |
+| Wirkleistung Phase 1  | shellies/shellyem3-_Seriennr._/emeter/0/power          |
+| Blindleistung Phase 1 | shellies/shellyem3-_Seriennr._/emeter/0/reactive_power |
+| Spannung Phase 1      | shellies/shellyem3-_Seriennr._/emeter/0/voltage        |
+| Wirkleistung Phase 2  | shellies/shellyem3-_Seriennr._/emeter/1/power          |
+| Blindleistung Phase 2 | shellies/shellyem3-_Seriennr._/emeter/1/reactive_power |
+| Spannung Phase 2      | shellies/shellyem3-_Seriennr._/emeter/1/voltage        |
+| Wirkleistung Phase 3  | shellies/shellyem3-_Seriennr._/emeter/2/power          |
+| Blindleistung Phase 3 | shellies/shellyem3-_Seriennr._/emeter/2/reactive_power |
+| Spannung Phase 3      | shellies/shellyem3-_Seriennr._/emeter/2/voltage        |
 
 Bei Kanal 10 handelt es sich um einen Schaltaktor. Er ist folgendermaßen zu konfigurieren:
-
 
 ![Shelly EM3 Schaltaktor](media/shelly-em3-switch.png)
 
 Liste der Topics für den Kanal 10 (Schaltaktor):
 
-Parameter | Topic
-----------|------
-COMMAND_TOPIC | shellies/shellyem3-_Seriennr._/relay/0/command
-FEEDBACK_TOPIC | shellies/shellyem3-_Seriennr._/relay/0
+| Parameter      | Topic                                          |
+| -------------- | ---------------------------------------------- |
+| COMMAND_TOPIC  | shellies/shellyem3-_Seriennr._/relay/0/command |
+| FEEDBACK_TOPIC | shellies/shellyem3-_Seriennr._/relay/0         |
 
 Die Geräteoberfläche sieht dann in der CCU folgendermaßen aus:
 
 ![Shelly EM3 Gerätebedienung](media/shelly-em3-virtdev-3.png)
 
 Hinweis: Alle analogen Eingänge werden mit der Bezeichnung _Eingangsspannung_ angezeigt, bzw. der Kanalparameter heißt immer _VOLTAGE_. Dies ist dadurch bedingt, dass die virtuellen Kanäle von einem realen HmIP-MIO16-PCB abgeleitet wurden. Dadurch wird die höchste Kompatibilität zur CCU-Software erreicht.
+
+## Anbindung Shelly Plus 1PM
+
+Sobald sich der Shelly Plus 1PM mit dem eingebetteten MQTT-Server des CCU-Jacks verbunden hat, sollten Nachrichten auf folgenden MQTT-Topics auftauchen:
+
+![Shelly Plus 1PM Topics](media/shelly-plus-1pm.png)
+
+Als nächstes ist im CCU-Jack ein virtuelles Gerät mit einem _MQTT-Schaltaktor mit Rückmeldung_ und z.B. drei _MQTT-Analogwertempfängern_ anzulegen. Je nach Anforderung können aber mehr oder weniger Messwerte angebunden werden. Das Gerät taucht dann im Posteingang der CCU auf und muss folgendermaßen konfiguriert werden. _XXXX_ ist durch die Seriennummer des Gerätes zu ersetzen:
+
+| Kanal | Parameter      | Topic                                                                                                           |
+| ----- | -------------- | --------------------------------------------------------------------------------------------------------------- |
+| 1     | TOPIC          | shellies/shellyplus1pm-XXXX/status/switch:0                                                                     |
+| 1     | PATTERN        | {{(parseJSON .).apower}}                                                                                        |
+| 1     | EXTRACTOR      | TEMPLATE                                                                                                        |
+| 2     | TOPIC          | shellies/shellyplus1pm-XXXX/status/switch:0                                                                     |
+| 2     | PATTERN        | {{(parseJSON .).aenergy.total}}                                                                                 |
+| 2     | EXTRACTOR      | TEMPLATE                                                                                                        |
+| 3     | TOPIC          | shellies/shellyplus1pm-XXXX/status/switch:0                                                                     |
+| 3     | PATTERN        | {{(parseJSON .).temperature.tC}}                                                                                |
+| 3     | EXTRACTOR      | TEMPLATE                                                                                                        |
+| 4     | COMMAND_TOPIC  | shellies/shellyplus1pm-XXXX/rpc                                                                                 |
+| 4     | ON_PAYLOAD     | {"id":0, "src":"shellies/shellyplus1pm-XXXX/rpc-response", "method":"Switch.Set", "params":{"id":0,"on":true}}  |
+| 4     | OFF_PAYLOAD    | {"id":0, "src":"shellies/shellyplus1pm-XXXX/rpc-response", "method":"Switch.Set", "params":{"id":0,"on":false}} |
+| 4     | FEEDBACK_TOPIC | shellies/shellyplus1pm-XXXX/status/switch:0                                                                     |
+| 4     | ON_PATTERN     | "output":true                                                                                                   |
+| 4     | OFF_PATTERN    | "output":false                                                                                                  |
+| 4     | MATCHER        | CONTAINS                                                                                                        |
