@@ -28,7 +28,8 @@ Statische Geräte besitzen keine interne Logik und keine Einstellmöglichkeiten.
 | Schaltaktor         | 2.0.11     | Schaltaktor (wie HM-LC-Sw1-Pl)                                                                                            |
 | Analogeingang       | 2.0.11     | Analogeingang (wie HmIP-MIO16-PCB Kanal 1, aber der Eingang kann zusätzlich von der CCU oder von extern _gesetzt_ werden) |
 | Tür-/Fensterkontakt | 2.0.47     | Tür-/Fensterkontakt (wie HM-Sec-SC-2)                                                                                     |
-| Dimmer              | demnächst  | Dimmer (wie HM-LC-Dim1TPBU-FM)                                                                                            |
+| Dimmer              | 2.0.62     | Dimmer (wie HM-LC-Dim1TPBU-FM)                                                                                            |
+| Temperatursensor    | 2.5.0      | Temperatursensor (wie HmIP-STHO)                                                                                          |
 
 ## MQTT-Geräte (Senden und Empfangen von MQTT-Nachrichten)
 
@@ -187,6 +188,11 @@ Im Kanalparameter `TEMPLATE` wird die Vorlage für die Erstellung der MQTT-Paylo
 | `{"brightness":{{.}}}` | {"brightness":55.5} |
 
 Die Generierung der Payload mit Hilfe des `TEMPLATE`-Parameters ist [weiter unten](#vorlagen-für-die-ein-ausgabe-von-werten) näher beschrieben.
+
+
+### MQTT-Temperatursensor (ab v2.5.0)
+
+Die Konfiguration erfolgt analog zu dem [MQTT-Analogwertempfänger](#mqtt-analogwertempfänger).
 
 # Vorlagen für die Ein-/Ausgabe von Werten
 
