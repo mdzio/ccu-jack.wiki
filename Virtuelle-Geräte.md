@@ -54,7 +54,8 @@ In der MQTT-Konfiguration der Geräte muss die CCU als MQTT-Server (bzw. Broker)
 | MQTT Schaltaktor mit Rückmeldung | 2.0.31     | Zusätzlich wird der Status des Schaltaktors durch empfangene MQTT-Nachrichten aktualisiert.      |
 | MQTT Analogwertempfänger         | 2.0.31     | Ein Zahlenwert wird aus der MQTT-Nachricht extrahiert und als Analogwert zur Verfügung gestellt. |
 | MQTT Fenster-/Türkontakt         | 2.0.47     | Fenster-/Türkontakt zum Empfangen von MQTT-Nachrichten                                           |
-| MQTT Dimmer                      | demnächst  | Dimmer zum Senden und Empfangen von MQTT-Nachrichten mit einem Dimmwert (wie HM-LC-Dim1TPBU-FM)  |
+| MQTT Dimmer                      | 2.0.62     | Dimmer zum Senden und Empfangen von MQTT-Nachrichten mit einem Dimmwert (wie HM-LC-Dim1TPBU-FM)  |
+| MQTT Temperatursensor            | 2.5.0      | Temperatursensor (wie HmIP-STHO)                                                                 |
 
 ### MQTT-Sendetaster
 
