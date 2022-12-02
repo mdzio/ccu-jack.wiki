@@ -2,6 +2,10 @@
 
 Im Folgenden sind Details zur Installation des CCU-Jacks als Add-On auf einer CCU3 oder RaspberryMatic zu finden.
 
+## Konfigurationsoberfläche
+
+Die Konfigurationsoberfläche des CCU-Jacks ist über die Web-UI der CCU unter _Einstellungen_ → _Systemsteuerung_ → _CCU-Jack_ zu finden.
+
 ## Dateiorte
 
 Dateiorte des CCU-Jacks auf der CCU3/RaspberryMatic nach der Installation des Add-Ons:
