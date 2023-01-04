@@ -14,7 +14,7 @@ Für die Shelly-Geräte sollte noch ein separater Benutzer im CCU-Jack angelegt 
 
 ## Allgemeine Konfiguration der Shelly-Geräte
 
-Auf anzubindenden Shelly-Geräten ist der CCU-Jack als MQTT-Server einzustellen. Falls es sich nicht um ein Shelly **Pro** oder **Plus** handelt, wird die Cloud-Funktionalität des Gerätes deaktiviert. Als Adresse muss die IP-Adresse der CCU eingetragen werden.
+Auf anzubindenden Shelly-Geräten ist der CCU-Jack als MQTT-Server einzustellen. Falls es sich nicht um ein Shelly **Pro** oder **Plus** handelt, wird die Cloud-Funktionalität des Gerätes deaktiviert. **Als Adresse muss die IP-Adresse der CCU eingetragen werden.**
 
 MQTT-Konfiguration eines Shellies **Pro** oder **Plus**:
 
