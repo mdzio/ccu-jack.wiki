@@ -22,14 +22,15 @@ _Durch einen Fehler in der Web-UI der CCU können zwar die Zeichen `'` und `"` (
 
 Statische Geräte besitzen keine interne Logik und keine Einstellmöglichkeiten. Sie dienen dazu, zusätzliche Datenpunkte zu erschaffen, die über die MQTT- und REST-API des CCU-Jacks angesprochen werden können. Gleichzeitig können sie nahtlos in CCU-Programmen verwendet werden.
 
-| Kanaltyp            | Ab Version | Funktion                                                                                                                  |
-| ------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Taster              | 2.0.11     | Taster (wie die virtuellen Taster in der CCU)                                                                             |
-| Schaltaktor         | 2.0.11     | Schaltaktor (wie HM-LC-Sw1-Pl)                                                                                            |
-| Analogeingang       | 2.0.11     | Analogeingang (wie HmIP-MIO16-PCB Kanal 1, aber der Eingang kann zusätzlich von der CCU oder von extern _gesetzt_ werden) |
-| Tür-/Fensterkontakt | 2.0.47     | Tür-/Fensterkontakt (wie HM-Sec-SC-2)                                                                                     |
-| Dimmer              | 2.0.62     | Dimmer (wie HM-LC-Dim1TPBU-FM)                                                                                            |
-| Temperatursensor    | 2.5.0      | Temperatursensor (wie HmIP-STHO)                                                                                          |
+| Kanaltyp                       | Ab Version | Funktion                                                                                                                  |
+| ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Taster                         | 2.0.11     | Taster (wie die virtuellen Taster in der CCU)                                                                             |
+| Schaltaktor                    | 2.0.11     | Schaltaktor (wie HM-LC-Sw1-Pl)                                                                                            |
+| Analogeingang                  | 2.0.11     | Analogeingang (wie HmIP-MIO16-PCB Kanal 1, aber der Eingang kann zusätzlich von der CCU oder von extern _gesetzt_ werden) |
+| Tür-/Fensterkontakt            | 2.0.47     | Tür-/Fensterkontakt (wie HM-Sec-SC-2)                                                                                     |
+| Dimmer                         | 2.0.62     | Dimmer (wie HM-LC-Dim1TPBU-FM)                                                                                            |
+| Temperatursensor               | 2.5.0      | Temperatursensor (wie HmIP-STHO)                                                                                          |
+| Leistungsmessung / Stromzähler | 2.6.1      | Leistungsmessung / Stromzähler (wie HM-ES-PMSw1)                                                                          |
 
 ## MQTT-Geräte (Senden und Empfangen von MQTT-Nachrichten)
 
@@ -48,16 +49,17 @@ Durch die weite Verbreitung des MQTT-Protokolls können eine Vielzahl an Geräte
 
 In der MQTT-Konfiguration der Geräte muss die CCU als MQTT-Server (bzw. Broker) eingetragen werden. Der MQTT-Port 1883 bzw. 8883 muss in der CCU-Firewall freigegeben sein. Die MQTT-Payload wird als Text in UTF-8-Kodierung behandelt. Auf der Diagnose-Seite des CCU-Jacks werden eventuelle Konfigurationsfehler angezeigt.
 
-| Kanaltyp                         | Ab Version | Funktion                                                                                         |
-| -------------------------------- | ---------- | ------------------------------------------------------------------------------------------------ |
-| MQTT Sendetaster                 | 2.0.31     | Taster zum Senden von beliebigen MQTT-Nachrichten                                                |
-| MQTT Empfangstaster              | 2.0.31     | Taster zum Empfangen von beliebigen MQTT-Nachrichten                                             |
-| MQTT Schaltaktor                 | 2.0.31     | Schaltaktor zum Senden von MQTT-Nachrichten beim Ein- und Aussschalten                           |
-| MQTT Schaltaktor mit Rückmeldung | 2.0.31     | Zusätzlich wird der Status des Schaltaktors durch empfangene MQTT-Nachrichten aktualisiert.      |
-| MQTT Analogwertempfänger         | 2.0.31     | Ein Zahlenwert wird aus der MQTT-Nachricht extrahiert und als Analogwert zur Verfügung gestellt. |
-| MQTT Fenster-/Türkontakt         | 2.0.47     | Fenster-/Türkontakt zum Empfangen von MQTT-Nachrichten                                           |
-| MQTT Dimmer                      | 2.0.62     | Dimmer zum Senden und Empfangen von MQTT-Nachrichten mit einem Dimmwert (wie HM-LC-Dim1TPBU-FM)  |
-| MQTT Temperatursensor            | 2.5.0      | Temperatursensor (wie HmIP-STHO)                                                                 |
+| Kanaltyp                            | Ab Version | Funktion                                                                                         |
+| ----------------------------------- | ---------- | ------------------------------------------------------------------------------------------------ |
+| MQTT Sendetaster                    | 2.0.31     | Taster zum Senden von beliebigen MQTT-Nachrichten                                                |
+| MQTT Empfangstaster                 | 2.0.31     | Taster zum Empfangen von beliebigen MQTT-Nachrichten                                             |
+| MQTT Schaltaktor                    | 2.0.31     | Schaltaktor zum Senden von MQTT-Nachrichten beim Ein- und Aussschalten                           |
+| MQTT Schaltaktor mit Rückmeldung    | 2.0.31     | Zusätzlich wird der Status des Schaltaktors durch empfangene MQTT-Nachrichten aktualisiert.      |
+| MQTT Analogwertempfänger            | 2.0.31     | Ein Zahlenwert wird aus der MQTT-Nachricht extrahiert und als Analogwert zur Verfügung gestellt. |
+| MQTT Fenster-/Türkontakt            | 2.0.47     | Fenster-/Türkontakt zum Empfangen von MQTT-Nachrichten                                           |
+| MQTT Dimmer                         | 2.0.62     | Dimmer zum Senden und Empfangen von MQTT-Nachrichten mit einem Dimmwert (wie HM-LC-Dim1TPBU-FM)  |
+| MQTT Temperatursensor               | 2.5.0      | Temperatursensor (wie HmIP-STHO)                                                                 |
+| MQTT Leistungsmessung / Stromzähler | 2.7.0      | Leistungsmessung / Stromzähler (wie HM-ES-PMSw1)                                                 |
 
 ### MQTT-Sendetaster
 
@@ -197,22 +199,31 @@ Die Generierung der Payload mit Hilfe des `TEMPLATE`-Parameters ist [weiter unte
 
 Die Konfiguration erfolgt analog zu dem [MQTT-Analogwertempfänger](#mqtt-analogwertempfänger).
 
+### MQTT-Leistungsmessung/Stromzähler (ab v2.7.0)
+
+Die Konfiguration erfolgt analog zu dem [MQTT-Analogwertempfänger](#mqtt-analogwertempfänger).
+
 # Vorlagen für die Ein-/Ausgabe von Werten
 
 Mit Hilfe von Vorlagen bzw. Templates kann aus einem Zahlenwert eine MQTT-Payload generiert werden (z.B. als Ausgabe für den MQTT-Dimmer) oder eine MQTT-Payload in eine Zahl umgewandelt werden (z.B. als Eingabe für den MQTT-Analogwertempfänger). Funktionsweise und Aufbau der Templates sind in der zugehörigen [Entwicklerdokumentation](https://pkg.go.dev/text/template) beschrieben.
 
 Folgende zusätzliche Funktionen stehen zur Verfügung:
 
-| Funktion    | Argumente      | Beschreibung                                            | ab Version |
-| ----------- | -------------- | ------------------------------------------------------- | ---------- |
-| `parseJSON` | Text           | Der Text wird in ein JSON-Objekt umgewandelt.           |            |
-| `round`     | Zahl           | Die Zahl wird zur nächstliegenden Ganzzahl gerundet.    |            |
-| `contains`  | Text Suchtext  | Es wird geprüft, ob der Suchtext im Text enthalten ist. | v2.2.1     |
-| `fields`    | Text           | Der Text wird anhand der Leerräume zerlegt.             | v2.2.1     |
-| `split`     | Text Trenntext | Der Text wird anhand des Trenntextes zerlegt.           | v2.2.1     |
-| `toLower`   | Text           | Der Text wird in Kleinbuchstaben umgewandelt.           | v2.2.1     |
-| `toUpper`   | Text           | Der Text wird in Großbuchstaben umgewandelt.            | v2.2.1     |
-| `trimSpace` | Text           | Leerraum vor und hinter dem Text wird entfernt.         | v2.2.1     |
+| Funktion    | Argumente                      | Beschreibung                                                                              | ab Version |
+| ----------- | ------------------------------ | ----------------------------------------------------------------------------------------- | ---------- |
+| `round`     | Zahl                           | Die Zahl wird zur nächstliegenden Ganzzahl gerundet.                                      |            |
+| `parseJSON` | Text                           | Der Text wird in ein JSON-Objekt umgewandelt.                                             |            |
+| `contains`  | Text Suchtext                  | Es wird geprüft, ob der Suchtext im Text enthalten ist.                                   | v2.2.1     |
+| `fields`    | Text                           | Der Text wird anhand der Leerräume zerlegt.                                               | v2.2.1     |
+| `split`     | Text Trenntext                 | Der Text wird anhand des Trenntextes zerlegt.                                             | v2.2.1     |
+| `toLower`   | Text                           | Der Text wird in Kleinbuchstaben umgewandelt.                                             | v2.2.1     |
+| `toUpper`   | Text                           | Der Text wird in Großbuchstaben umgewandelt.                                              | v2.2.1     |
+| `trimSpace` | Text                           | Leerraum vor und hinter dem Text wird entfernt.                                           | v2.2.1     |
+| `add`       | a b                            | a und b werden addiert.                                                                   | v2.7.0     |
+| `sub`       | a b                            | b wird von a subtrahiert.                                                                 | v2.7.0     |
+| `mul`       | a b                            | a und b werden multipliziert.                                                             | v2.7.0     |
+| `div`       | a b                            | a wird durch b dividiert.                                                                 | v2.7.0     |
+| `mapRange`  | inMin inMax outMin outMax Wert | Der Wert wird vom Wertebereich inMin/inMax auf den Wertebereich outMin/outMax abgebildet. | v2.7.0     |
 
 ## Ausgabe eines Wertes
 
@@ -228,7 +239,7 @@ Beispiele:
 
 ## Einlesen eines Wertes
 
-Für das Einlesen eines Wertes aus der MQTT-Payload muss das konfigurierte Template eine Zahl generieren. 
+Für das Einlesen eines Wertes aus der MQTT-Payload muss das konfigurierte Template eine Zahl (optional mit Punkt und Nachkommastellen) generieren. 
 
 Beispiele:
 
@@ -245,3 +256,5 @@ Beispiele:
 | {{if eq (trimSpace .) "abc"}}1{{else}}0{{end}}                         | _Leerraum_ abc _Leerraum_      | 1,0     |
 | {{slice . 0 2}}{{slice . 3 5}}                                         | 14:23                          | 1423,0  |
 | wie oben                                                               | 00:01                          | 1,0     |
+| {{ mul (parseJSON .).ENERGY.Total 1000 }}                              | {"ENERGY":{"Total":0.12}}      | 120,0   |
+| {{ mapRange -10 10 0 100 . }}                                          | 5.0                            | 75,0    |
