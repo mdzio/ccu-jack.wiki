@@ -59,6 +59,8 @@ Die restliche Konfiguration ist aus folgendem Bild ersichtlich:
 
 ![Topic-Baum](media/tasmota-parameters.png)
 
+Wichtig: Entgegen der obigen Darstellung sollte _RETAIN_ bei Geräten, die über WLAN angebunden sind, **nicht** gesetzt werden. Ansonsten kann es zu geisterhaften Schaltungen bei WLAN-Neuverbindungen kommen.
+
 ## Kanal für Messwert (2. Kanal)
 
 Folgende Parameterkonfiguration ist zu setzen:
