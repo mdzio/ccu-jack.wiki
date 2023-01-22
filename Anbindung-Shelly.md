@@ -46,6 +46,8 @@ Der virtuelle Kanal ist auf der CCU folgendermaßen einzustellen:
 
 Die Geräteoberfläche in der CCU entspricht der eines realen HM-Dimmers.
 
+Wichtig: _RETAIN_ sollte bei Geräten, die über WLAN angebunden sind, **nicht** gesetzt werden. Ansonsten kann es zu geisterhaften Schaltungen bei WLAN-Neuverbindungen kommen.
+
 ## Anbindung Shelly EM3
 
 Sobald sich der Shelly EM3 mit dem eingebetteten MQTT-Server des CCU-Jacks verbunden hat, sollten Nachrichten auf folgenden MQTT-Topics auftauchen:
