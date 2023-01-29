@@ -26,7 +26,13 @@ MQTT-Konfiguration eines Shellies der ersten Generation:
 
 ![Allgemeine Shelly-Konfiguration](media/shelly-common.png)
 
-## Anbindung Shelly Dimmer 1/2
+## MQTT-Topics
+
+Die _Topics_ eines Shelly-Gerätes beginnen, wenn dies in der Gerätekonfiguration nicht geändert worden ist, wie folgt: shellies/_Gerätetyp_-_Seriennr._
+
+Die Seriennummer kann auf der Web-Oberfläche des Shelly-Gerätes unter _Settings_ → _Device Info_ → _Device ID_ ermittelt werden. Es ist die erste Darstellung (in Hex) der _Device ID_ zu verwenden.
+
+## Anbindung Shelly Dimmer 2
 
 Für die Anbindung muss ein virtuelles Gerät mit einem _MQTT Dimmmer_-Kanal angelegt werden.
 
@@ -36,10 +42,10 @@ Der virtuelle Kanal ist auf der CCU folgendermaßen einzustellen:
 | -------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | RANGE_MIN      | 0.0                                                                          |                                                               |
 | RANGE_MAX      | 100.0                                                                        |                                                               |
-| COMMAND_TOPIC  | shellies/shellydimmer-_Seriennr._/light/0/set                                | _Seriennr._ ist mit der Seriennummer des Gerätes zu ersetzen. |
+| COMMAND_TOPIC  | shellies/shellydimmer2-_Seriennr._/light/0/set                               | _Seriennr._ ist mit der Seriennummer des Gerätes zu ersetzen. |
 | RETAIN         | _Nicht Gesetzt_                                                              |                                                               |
 | TEMPLATE       | {{if eq . 0.0}}{"turn":"off"}{{else}}{"brightness":{{.}},"turn":"on"}{{end}} |                                                               |
-| FEEDBACK_TOPIC | shellies/shellydimmer-_Seriennr._/light/0/status                             | _Seriennr._ ist mit der Seriennummer des Gerätes zu ersetzen. |
+| FEEDBACK_TOPIC | shellies/shellydimmer2-_Seriennr._/light/0/status                            | _Seriennr._ ist mit der Seriennummer des Gerätes zu ersetzen. |
 | PATTERN        | {{with parseJSON .}}{{if .ison}}{{.brightness}}{{else}}0{{end}}{{end}}       |                                                               |
 | EXTRACTOR      | _TEMPLATE_                                                                   |                                                               |
 | REGEXP_GROUP   | 0                                                                            | Nicht relevant                                                |
@@ -47,6 +53,15 @@ Der virtuelle Kanal ist auf der CCU folgendermaßen einzustellen:
 Die Geräteoberfläche in der CCU entspricht der eines realen HM-Dimmers.
 
 Wichtig: _RETAIN_ sollte bei Geräten, die über WLAN angebunden sind, **nicht** gesetzt werden. Ansonsten kann es zu geisterhaften Schaltungen bei WLAN-Neuverbindungen kommen.
+
+## Anbindung Shelly Dimmer 1 (Vorgängergerät)
+
+Für den Shelly Dimmer 1 sind leicht geänderte _Topics_ gegenüber den Shelly Dimmer 2 zu verwenden:
+
+| Parameter      | Wert                                                                         | Bemerkungen                                                   |
+| -------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| COMMAND_TOPIC  | shellies/shellydimmer-_Seriennr._/light/0/set                                | _Seriennr._ ist mit der Seriennummer des Gerätes zu ersetzen. |
+| FEEDBACK_TOPIC | shellies/shellydimmer-_Seriennr._/light/0/status                             | _Seriennr._ ist mit der Seriennummer des Gerätes zu ersetzen. |
 
 ## Anbindung Shelly EM3
 
