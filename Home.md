@@ -13,6 +13,7 @@
   * [Download](Download)
   * [Installation als Add-On auf der CCU](Installation-AddOn)
   * [Installation in einer Docker-Umgebung](Installation-Docker)
+  * [Installation unter Debmatic](Installation-Debmatic)
   * [Update einer vorhandenen Installation](Update)
   * [Deinstallation](Deinstallation)
 * Konfiguration
