@@ -1,4 +1,6 @@
-# Installation unter Debmatic
+# Installation unter Debmatic 
+
+**Achtung: Diese Anleitung ist noch in Arbeit und daher unvollständig!**
 
 ## Übersicht der Verzeichnisse und Dateien
 
