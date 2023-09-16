@@ -89,29 +89,77 @@ Für eine gesicherte Verbindung zu einer entfernten CCU mit installiertem CCU-Ja
 
 Die Überprüfung des Server-Zertifikats kann für Testzwecke durch Setzen der Option `"Insecure": true` temporär deaktiviert werden.
 
-## Beispiel
+## Beispiel für die Anbindung an einem überlagerten MQTT-Server
 
-Im folgenden Konfigurationsbeispiel werden alle _Topics_ einer zweiten CCU abonniert und erscheinen mit dem Präfix `remote-ccu/recv/` auf dem lokalen MQTT-Server. Werden auf dem lokalen Server MQTT-Nachrichten mit dem _Topic_-Präfix `remote-ccu/send/` publiziert, so erscheinen sie auf dem entfernten Server ohne dieses Präfix.
+Die CCU ist im überlagerten MQTT-Server unter dem Topic-Prefix `charly/` zu finden. Die Topics mit den Mustern `charly/+/set/#` und `charly/+/get/#` können auf dem überlagerten MQTT-Server publiziert werden, die Wertaktualisierungen sind unter dem Topic `charly/+/status/#` abonnierbar.
 
 ```json
-{
-  ...
+...
+"MQTT": {
+    "Port": 1883,
+    "PortTLS": 8883,
+    "BufferSize": 0,
+    "WebSocketPath": "/ws-mqtt",
+    "Bridge": {
+      "Enable": true,
+      "Address": "mein-externer-mqtt-server",
+      "Port": 1883,
+      "BufferSize": 0,
+      "UseTLS": false,
+      "CACertFile": "",
+      "Insecure": false,
+      "Username": "charly",
+      "Password": "geheim",
+      "ClientID": "charly",
+      "CleanSession": true,
       "Incoming": [
         {
-          "Pattern": "#",
-          "LocalPrefix": "remote-ccu/recv/",
-          "RemotePrefix": "",
+          "Pattern": "+/set/#",
+          "LocalPrefix": "",
+          "RemotePrefix": "charly/",
           "QoS": 0
+        },
+        {
+          "Pattern": "+/get/#",
+          "LocalPrefix": "",   
+          "RemotePrefix": "charly/",
+          "QoS": 0                  
         }
       ],
       "Outgoing": [
         {
-          "Pattern": "#",
-          "LocalPrefix": "remote-ccu/send/",
-          "RemotePrefix": "",
+          "Pattern": "+/status/#",
+          "LocalPrefix": "",
+          "RemotePrefix": "charly/",
           "QoS": 0
         }
       ]
-  ...
-}
+    }
+  },
+...
+```
+
+## Beispiel für die Anbindung einer entfernten CCU
+
+Im folgenden Konfigurationsbeispiel werden alle _Topics_ einer zweiten CCU abonniert und erscheinen mit dem Präfix `remote-ccu/recv/` auf dem lokalen MQTT-Server. Werden auf dem lokalen Server MQTT-Nachrichten mit dem _Topic_-Präfix `remote-ccu/send/` publiziert, so erscheinen sie auf dem entfernten Server ohne dieses Präfix.
+
+```json
+...
+    "Incoming": [
+      {
+        "Pattern": "#",
+        "LocalPrefix": "remote-ccu/recv/",
+        "RemotePrefix": "",
+        "QoS": 0
+      }
+    ],
+    "Outgoing": [
+      {
+        "Pattern": "#",
+        "LocalPrefix": "remote-ccu/send/",
+        "RemotePrefix": "",
+        "QoS": 0
+      }
+    ]
+...
 ```
