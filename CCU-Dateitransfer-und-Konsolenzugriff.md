@@ -43,6 +43,12 @@ Befehl                                | Funktion
 **tail** -f _Dateipfad_               | Ende einer Log-Datei verfolgen (Abbruch mit Strg-C)
 **vi** _Dateipfad_                    | [Vorinstallierter Texteditor VI](https://de.wikipedia.org/wiki/Vi) (z.B. für Konfigurationsdateien)
 
+Besondere Befehle für die CCU3/RaspberryMatic:
+
+Befehl                                | Funktion
+--------------------------------------|----------------------------------------------
+**mount -o remount,rw /**             | Schreibschutz vom Hauptdateisystem entfernen
+
 ## Texteditor VI
 
 Mit dem Kommando **vi** _Dateipfad_ kann ein einfacher Texteditor auf der Konsole gestartet werden. Der Texteditor startet im Kommandomodus. Erst nach Auswahl eines Kommandos kann z.B. Text eingefügt werden. Der Kommandomodus wird mit ESC erneut aktiviert.
