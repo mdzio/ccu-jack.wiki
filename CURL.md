@@ -2,6 +2,12 @@
 
 Im Folgenden werden einige Beispielaufrufe mit dem [Werkzeug CURL](https://curl.haxx.se) gezeigt. Manche Antworten wurden aus Platzgründen gekürzt.
 
+## Allgemeines
+
+Falls im CCU-Jack Benutzer angelegt worden sind, müssen mit der Option `-u <Benutzer>:<Passwort>` die Zugangsdaten angegeben werden. Mit der Option `-k` kann bei Bedarf die Zertifikatsüberprüfung für HTTPS-Verbindungen abgeschaltet werden.
+
+Unter Linux muss das Zeichen `$` in der URL durch `%24` ersetzt werden. Oder die ganze URL muss in Hochkommata `'` eingeschlossen werden.
+
 ## Datenpunkt lesen
 
 Das Lesen eines Datenpunktes erfolgt über die HTTP-Methode GET. Der aktuelle Wert kann also auch mit einem Web-Browser gelesen werden. In der Web-UI der CCU kann unter _Einstellungen_ → _Geräte_ die Seriennummer des Kanals ermittelt werden. Der `:` in der Seriennummer muss duch `/` ersetzt werden. Der Parametername ist beispielsweise  _STATE_ bei einem Schaltaktor oder _LEVEL_ bei einem Rollladenaktor.
@@ -354,7 +360,11 @@ Das Gleiche gilt analog für ein Gewerk.
 
 HomeMatic Geräte und die zugehörigen Kanäle können Konfigurationoptionen besitzen. Sie befinden sich im sogenannten Parametersatz MASTER. Über die REST-API des CCU-Jacks kann dieser Parametersatz gelsesen und gesetzt werden. Im Folgenden Beispiel werden die Konfigurationsdaten eines Kanals einer Innensirene gelesen.
 
-Aufruf:
+Aufruf (Linux):
+```
+curl  'http://localhost:2121/device/NEQ0123456/1/$MASTER/~pv'
+```
+Aufruf (Windows):
 ```
 curl  http://localhost:2121/device/NEQ0123456/1/$MASTER/~pv
 ```
@@ -379,7 +389,7 @@ Das Setzen einer Geräte- pzw. Kanalkonfiguration erfolgt über die HTTP-Methode
 
 Aufruf (Linux):
 ```
-curl -X PUT -d '{"v":{"SOUND_ID":64}}' http://localhost:2121/device/NEQ0123456/1/$MASTER/~pv
+curl -X PUT -d '{"v":{"SOUND_ID":64}}' 'http://localhost:2121/device/NEQ0123456/1/$MASTER/~pv'
 ```
 Aufruf (Windows):
 ```
