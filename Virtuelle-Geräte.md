@@ -227,6 +227,8 @@ Folgende zusätzliche Funktionen stehen zur Verfügung:
 
 ## Ausgabe eines Wertes
 
+Der alleinstehende Punkt im Template repräsentiert den auszugebenen Wert.
+
 Beispiele:
 
 | Template                                                                     | Eingabe | Ausgabe             |
@@ -239,22 +241,23 @@ Beispiele:
 
 ## Einlesen eines Wertes
 
-Für das Einlesen eines Wertes aus der MQTT-Payload muss das konfigurierte Template eine Zahl (optional mit Punkt und Nachkommastellen) generieren. 
+Für das Einlesen eines Wertes aus der MQTT-Payload muss das konfigurierte Template eine Zahl (optional mit Punkt und Nachkommastellen) generieren. Der alleinstehende Punkt im Template repräsentiert den Inhalt der empfangenen MQTT-Nachricht.
 
 Beispiele:
 
-| Template                                                               | Eingabe                        | Ausgabe |
-| ---------------------------------------------------------------------- | ------------------------------ | ------- |
-| {{with parseJSON .}}{{if .ison}}{{.brightness}}{{else}}0{{end}}{{end}} | {"brightness":21,"ison":false} | 0,0     |
-| wie oben                                                               | {"brightness":42,"ison":true}  | 42,0    |
-| {{if contains . "b"}}1{{else}}0{{end}}                                 | abc                            | 1,0     |
-| wie oben                                                               | def                            | 0,0     |
-| {{index (fields .) 1 }}                                                | 1 2 3                          | 2,0     |
-| {{index (split . ",") 2 }}                                             | 1,2,3                          | 3,0     |
-| {{if eq (toLower .) "abc"}}1{{else}}0{{end}}                           | aBC                            | 1,0     |
-| {{if eq (toUpper .) "ABC"}}1{{else}}0{{end}}                           | Abc                            | 1,0     |
-| {{if eq (trimSpace .) "abc"}}1{{else}}0{{end}}                         | _Leerraum_ abc _Leerraum_      | 1,0     |
-| {{slice . 0 2}}{{slice . 3 5}}                                         | 14:23                          | 1423,0  |
-| wie oben                                                               | 00:01                          | 1,0     |
-| {{ mul (parseJSON .).ENERGY.Total 1000 }}                              | {"ENERGY":{"Total":0.12}}      | 120,0   |
-| {{ mapRange -10 10 0 100 . }}                                          | 5.0                            | 75,0    |
+| Template                                                               | Eingabe                            | Ausgabe |
+| ---------------------------------------------------------------------- | ---------------------------------- | ------- |
+| {{with parseJSON .}}{{if .ison}}{{.brightness}}{{else}}0{{end}}{{end}} | {"brightness":21,"ison":false}     | 0,0     |
+| wie oben                                                               | {"brightness":42,"ison":true}      | 42,0    |
+| {{if contains . "b"}}1{{else}}0{{end}}                                 | abc                                | 1,0     |
+| wie oben                                                               | def                                | 0,0     |
+| {{index (fields .) 1 }}                                                | 1 2 3                              | 2,0     |
+| {{index (split . ",") 2 }}                                             | 1,2,3                              | 3,0     |
+| {{if eq (toLower .) "abc"}}1{{else}}0{{end}}                           | aBC                                | 1,0     |
+| {{if eq (toUpper .) "ABC"}}1{{else}}0{{end}}                           | Abc                                | 1,0     |
+| {{if eq (trimSpace .) "abc"}}1{{else}}0{{end}}                         | _Leerraum_ abc _Leerraum_          | 1,0     |
+| {{slice . 0 2}}{{slice . 3 5}}                                         | 14:23                              | 1423,0  |
+| wie oben                                                               | 00:01                              | 1,0     |
+| {{ mul (parseJSON .).ENERGY.Total 1000 }}                              | {"ENERGY":{"Total":0.12}}          | 120,0   |
+| {{ mapRange -10 10 0 100 . }}                                          | 5.0                                | 75,0    |
+| {{ div (index (parseJSON .) "1.8.0") 1000 }}                           | {"1.8.0":625026,"2.8.0":2195717}   | 625,026 |
