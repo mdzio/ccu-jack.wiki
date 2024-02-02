@@ -207,6 +207,19 @@ Die Konfiguration erfolgt analog zu dem [MQTT-Analogwertempfänger](#mqtt-analog
 
 Mit Hilfe von Vorlagen bzw. Templates kann aus einem Zahlenwert eine MQTT-Payload generiert werden (z.B. als Ausgabe für den MQTT-Dimmer) oder eine MQTT-Payload in eine Zahl umgewandelt werden (z.B. als Eingabe für den MQTT-Analogwertempfänger). Funktionsweise und Aufbau der Templates sind in der zugehörigen [Entwicklerdokumentation](https://pkg.go.dev/text/template) beschrieben.
 
+## Einstieg
+
+Eine Vorlage bzw. ein Template wandelt den Eingangswert in einen Text um. Der resultierende Text ist entweder eine zu sendende MQTT-Payload oder eine aus einer empfangenen MQTT-Payload extrahierte Zahl. In der Vorlage müssen Ausdrücke, die eine Verarbeitung vornehmen, in `{{` und `}}` eingeschlossen werden. Der Eingangswert wird durch einen alleinstehenden Punkt `.` repräsentiert.
+
+Die Verarbeitung der Vorlage `{{ div (index (parseJSON .) "1.8.0") 1000 }}` läuft folgendermaßen ab:
+1. Der Eingangswert wird in ein JSON-Objekt umgewandelt.
+2. Von dem JSON-Objekt wird die Eigenschaft `1.8.0` ausgewählt.
+3. Der Wert der Eigenschaft wird durch 1000 dividiert.
+
+Die Auswertungsreihenfolge der Funktionen ist also von der innersten Klammer zur äußersten. Aus dem Eingangswert `{"1.8.0":625026,"2.8.0":2195717}` wird so die Zahl 625,026 extrahiert.
+
+## Funktionen
+
 Folgende zusätzliche Funktionen stehen zur Verfügung:
 
 | Funktion    | Argumente                      | Beschreibung                                                                              | ab Version |
@@ -231,13 +244,13 @@ Der alleinstehende Punkt im Template repräsentiert den auszugebenen Wert.
 
 Beispiele:
 
-| Template                                                                     | Eingabe | Ausgabe             |
-| ---------------------------------------------------------------------------- | ------- | ------------------- |
-| {{if eq . 0.0}}{"turn":"off"}{{else}}{"brightness":{{.}},"turn":"on"}{{end}} | 0,0     | {"turn":"off"}      |
-| wie oben                                                                     | 42,0    | {"brightness":42}   |
-| {{.}}                                                                        | 55,5    | 55.5                |
-| {{.\|round}}                                                                 | 55,5    | 56                  |
-| {"brightness":{{.}}}                                                         | 55,5    | {"brightness":55.5} |
+| Template                                                                     | Eingabe | Ausgabe                       |
+| ---------------------------------------------------------------------------- | ------- | ------------------------------|
+| {{if eq . 0.0}}{"turn":"off"}{{else}}{"brightness":{{.}},"turn":"on"}{{end}} | 0,0     | {"turn":"off"}                |
+| wie oben                                                                     | 42,0    | {"brightness":42,"turn":"on"} |
+| {{.}}                                                                        | 55,5    | 55.5                          |
+| {{.\|round}}                                                                 | 55,5    | 56                            |
+| {"brightness":{{.}}}                                                         | 55,5    | {"brightness":55.5}           |
 
 ## Einlesen eines Wertes
 
