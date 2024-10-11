@@ -118,6 +118,10 @@ Hinweis: Alle analogen Eingänge werden mit der Bezeichnung _Eingangsspannung_ a
 
 ## Anbindung Shelly Plus 1PM (ab Firmware V0.14.0)
 
+Im folgenden Bild sind die Verbindungseinstellungen zu finden:
+
+![Shelly Plus 1PM Verbindungseinstellungen](media/shelly-plus-1pm-conn.png)
+
 Sobald sich der Shelly Plus 1PM mit dem eingebetteten MQTT-Server des CCU-Jacks verbunden hat, sollten Nachrichten auf folgenden MQTT-Topics auftauchen:
 
 ![Shelly Plus 1PM Topics](media/shelly-plus-1pm.png)
@@ -138,6 +142,7 @@ Als nächstes ist im CCU-Jack ein virtuelles Gerät mit einem _MQTT-Schaltaktor 
 | 4     | COMMAND_TOPIC  | shellies/shellyplus1pm-XXXX/command/switch:0 |
 | 4     | ON_PAYLOAD     | on                                           |
 | 4     | OFF_PAYLOAD    | off                                          |
+| 4     | RETAIN         | nicht gesetzt                                |
 | 4     | FEEDBACK_TOPIC | shellies/shellyplus1pm-XXXX/status/switch:0  |
 | 4     | ON_PATTERN     | "output":true                                |
 | 4     | OFF_PATTERN    | "output":false                               |
