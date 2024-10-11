@@ -116,7 +116,7 @@ Die Geräteoberfläche sieht dann in der CCU folgendermaßen aus:
 
 Hinweis: Alle analogen Eingänge werden mit der Bezeichnung _Eingangsspannung_ angezeigt, bzw. der Kanalparameter heißt immer _VOLTAGE_. Dies ist dadurch bedingt, dass die virtuellen Kanäle von einem realen HmIP-MIO16-PCB abgeleitet wurden. Dadurch wird die höchste Kompatibilität zur CCU-Software erreicht.
 
-## Anbindung Shelly Plus 1PM
+## Anbindung Shelly Plus 1PM (ab Firmware V0.14.0)
 
 Sobald sich der Shelly Plus 1PM mit dem eingebetteten MQTT-Server des CCU-Jacks verbunden hat, sollten Nachrichten auf folgenden MQTT-Topics auftauchen:
 
@@ -124,21 +124,21 @@ Sobald sich der Shelly Plus 1PM mit dem eingebetteten MQTT-Server des CCU-Jacks 
 
 Als nächstes ist im CCU-Jack ein virtuelles Gerät mit einem _MQTT-Schaltaktor mit Rückmeldung_ und z.B. drei _MQTT-Analogwertempfängern_ anzulegen. Je nach Anforderung können aber mehr oder weniger Messwerte angebunden werden. Das Gerät taucht dann im Posteingang der CCU auf und muss folgendermaßen konfiguriert werden. _XXXX_ ist durch die Seriennummer des Gerätes zu ersetzen:
 
-| Kanal | Parameter      | Topic                                                                                                           |
-| ----- | -------------- | --------------------------------------------------------------------------------------------------------------- |
-| 1     | TOPIC          | shellies/shellyplus1pm-XXXX/status/switch:0                                                                     |
-| 1     | PATTERN        | {{(parseJSON .).apower}}                                                                                        |
-| 1     | EXTRACTOR      | TEMPLATE                                                                                                        |
-| 2     | TOPIC          | shellies/shellyplus1pm-XXXX/status/switch:0                                                                     |
-| 2     | PATTERN        | {{(parseJSON .).aenergy.total}}                                                                                 |
-| 2     | EXTRACTOR      | TEMPLATE                                                                                                        |
-| 3     | TOPIC          | shellies/shellyplus1pm-XXXX/status/switch:0                                                                     |
-| 3     | PATTERN        | {{(parseJSON .).temperature.tC}}                                                                                |
-| 3     | EXTRACTOR      | TEMPLATE                                                                                                        |
-| 4     | COMMAND_TOPIC  | shellies/shellyplus1pm-XXXX/rpc                                                                                 |
-| 4     | ON_PAYLOAD     | {"id":0, "src":"shellies/shellyplus1pm-XXXX/rpc-response", "method":"Switch.Set", "params":{"id":0,"on":true}}  |
-| 4     | OFF_PAYLOAD    | {"id":0, "src":"shellies/shellyplus1pm-XXXX/rpc-response", "method":"Switch.Set", "params":{"id":0,"on":false}} |
-| 4     | FEEDBACK_TOPIC | shellies/shellyplus1pm-XXXX/status/switch:0                                                                     |
-| 4     | ON_PATTERN     | "output":true                                                                                                   |
-| 4     | OFF_PATTERN    | "output":false                                                                                                  |
-| 4     | MATCHER        | CONTAINS                                                                                                        |
+| Kanal | Parameter      | Topic                                        |
+| ----- | -------------- | -------------------------------------------- |
+| 1     | TOPIC          | shellies/shellyplus1pm-XXXX/status/switch:0  |
+| 1     | PATTERN        | {{(parseJSON .).apower}}                     |
+| 1     | EXTRACTOR      | TEMPLATE                                     |
+| 2     | TOPIC          | shellies/shellyplus1pm-XXXX/status/switch:0  |
+| 2     | PATTERN        | {{(parseJSON .).aenergy.total}}              |
+| 2     | EXTRACTOR      | TEMPLATE                                     |
+| 3     | TOPIC          | shellies/shellyplus1pm-XXXX/status/switch:0  |
+| 3     | PATTERN        | {{(parseJSON .).temperature.tC}}             |
+| 3     | EXTRACTOR      | TEMPLATE                                     |
+| 4     | COMMAND_TOPIC  | shellies/shellyplus1pm-XXXX/command/switch:0 |
+| 4     | ON_PAYLOAD     | on                                           |
+| 4     | OFF_PAYLOAD    | off                                          |
+| 4     | FEEDBACK_TOPIC | shellies/shellyplus1pm-XXXX/status/switch:0  |
+| 4     | ON_PATTERN     | "output":true                                |
+| 4     | OFF_PATTERN    | "output":false                               |
+| 4     | MATCHER        | CONTAINS                                     |
