@@ -128,7 +128,7 @@ Sobald sich der Shelly Plus 1PM mit dem eingebetteten MQTT-Server des CCU-Jacks 
 
 Als nächstes ist im CCU-Jack ein virtuelles Gerät mit einem _MQTT-Schaltaktor mit Rückmeldung_ und z.B. drei _MQTT-Analogwertempfängern_ anzulegen. Je nach Anforderung können aber mehr oder weniger Messwerte angebunden werden. Das Gerät taucht dann im Posteingang der CCU auf und muss folgendermaßen konfiguriert werden. _XXXX_ ist durch die Seriennummer des Gerätes zu ersetzen:
 
-| Kanal | Parameter      | Topic                                        |
+| Kanal | Parameter      | Wert                                         |
 | ----- | -------------- | -------------------------------------------- |
 | 1     | TOPIC          | shellies/shellyplus1pm-XXXX/status/switch:0  |
 | 1     | PATTERN        | {{(parseJSON .).apower}}                     |
@@ -147,3 +147,14 @@ Als nächstes ist im CCU-Jack ein virtuelles Gerät mit einem _MQTT-Schaltaktor 
 | 4     | ON_PATTERN     | "output":true                                |
 | 4     | OFF_PATTERN    | "output":false                               |
 | 4     | MATCHER        | CONTAINS                                     |
+
+## Anbindung Shelly Plus 1PM (Gen2+ Protokoll)
+
+Alternativ kann auch das Gen2+ Protokoll für die Ansteuerung verwendet werden.
+Die meisten Parameter sind identisch zu den obigen. Folgende sind abzuändern:
+
+| Kanal | Parameter      | Wert                                                                                                            |
+| ----- | -------------- | --------------------------------------------------------------------------------------------------------------- |
+| 4     | COMMAND_TOPIC  | shellies/shellyplus1pm-XXXX/rpc                                                                                 |
+| 4     | ON_PAYLOAD     | {"id":0, "src":"shellies/shellyplus1pm-XXXX/rpc-response", "method":"Switch.Set", "params":{"id":0,"on":true}}  |
+| 4     | OFF_PAYLOAD    | {"id":0, "src":"shellies/shellyplus1pm-XXXX/rpc-response", "method":"Switch.Set", "params":{"id":0,"on":false}} |
