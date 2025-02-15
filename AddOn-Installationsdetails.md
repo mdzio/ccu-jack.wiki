@@ -12,16 +12,26 @@ Dateiorte des CCU-Jacks auf der CCU3/RaspberryMatic nach der Installation des Ad
 
 ## Start-/Stop-Skript
 
-Auf der Kommandozeile/Konsole des RaspberryMarics können folgende Befehle verwendet werden:
+Auf der Kommandozeile/Konsole der CCU/RaspberryMatic können folgende Befehle verwendet werden:
+
+Stoppen der Monit-Überwachung (nur auf RaspberryMatic):
+```
+monit unmonitor ccu-jack
+```
 
 Stoppen des CCU-Jacks:
 ```
-# /usr/local/etc/config/rc.d/ccu-jack stop
+/usr/local/etc/config/rc.d/ccu-jack stop
 ```
 
 Starten des CCU-Jacks (Es muss der Parameter _init_ verwendet werden.):
 ```
-# /usr/local/etc/config/rc.d/ccu-jack init
+/usr/local/etc/config/rc.d/ccu-jack init
+```
+
+Starten der Monit-Überwachung (nur auf RaspberryMatic):
+```
+monit monitor ccu-jack
 ```
 
 ## Konfigurationsdatei editieren
