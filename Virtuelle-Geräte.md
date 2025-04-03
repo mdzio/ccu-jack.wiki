@@ -75,6 +75,7 @@ In der MQTT-Konfiguration der Geräte muss die CCU als MQTT-Server (bzw. Broker)
 | MQTT Dimmer                         | 2.0.62     | Dimmer zum Senden und Empfangen von MQTT-Nachrichten mit einem Dimmwert (wie HM-LC-Dim1TPBU-FM)  |
 | MQTT Temperatursensor               | 2.5.0      | Temperatursensor (wie HmIP-STHO)                                                                 |
 | MQTT Leistungsmessung / Stromzähler | 2.7.0      | Leistungsmessung / Stromzähler (wie HM-ES-PMSw1)                                                 |
+| MQTT Kommunikationsstörung          | 2.12.0     | Setzen der Kommunikationsstörung über MQTT-Last-Will-Nachrichten (Kanalnr. ist egal)             |
 
 ### MQTT-Sendetaster
 
@@ -217,6 +218,32 @@ Die Konfiguration erfolgt analog zu dem [MQTT-Analogwertempfänger](#mqtt-analog
 ### MQTT-Leistungsmessung/Stromzähler (ab v2.7.0)
 
 Die Konfiguration erfolgt analog zu dem [MQTT-Analogwertempfänger](#mqtt-analogwertempfänger).
+
+### MQTT-Kommunikationsstörung (ab v2.12.0)
+
+Dieser Kanal kann an beliebiger Stelle in einem virtuellen Gerät platziert werden. Er setzt die Kommunikationsstörung des eigenen Gerätes abhängig von eingehenden MQTT-Nachrichten. Diese verhält sich analog zu der Kommunikationsstörung eines realen Gerätes.
+
+Da viele MQTT-Geräte (z.B. Shellies) beim Verbindungsaufbau zum MQTT-Server vorab eine Last-Will-Nachricht registrieren, die automatisch _vom MQTT-Server_ bei einem Verbindungsabbruch gesendet wird, kann so der Fehlerzustand festgestellt werden. Da WLAN-Geräte öfters einen kurzen Verbindungsabbruch haben, kann über den Parameter DELAY_TIME eine Verzögerungszeit eingestellt werden. Wenn während der eingestellten Zeit die Verbindung wieder hergestellt wird, wird keine Störung ausgelöst.
+
+Liste der Einstellungsparameter:
+
+Name              | Bedeutung
+------------------|-------------------------------------------------------------------------------
+TOPIC             | MQTT-Topic für die Störungsmeldung. Die Platzhalter + und # werden unterstützt.
+MATCHER           | Vergleichsfunktion für die Überprüfung der Payload mit dem Prüfmuster (EXACT: Die Payload muss dem Prüfmuster entsprechen; CONTAINS: In der Payload muss das Prüfmuster enthalten sein; REGEXP: Das Prüfmuster ist ein regulärer Ausdruck, der zutreffen muss.)
+ERROR_PATTERN     | Prüfmuster für die MQTT-Payload für den Fehlerzustand (abhängig von MATCHER)
+OK_PATTERN        | Prüfmuster für die MQTT-Payload für den Gutzustand (abhängig von MATCHER)
+DELAY_TIME        | Verzögerungszeit für das Auslösen der Kommunikationsstörung [Sekunden]
+
+Beispiel für die Konfiguration eines Shelly Plus 1 PM:
+
+Name              | Wert               | Bemerkung
+------------------|--------------------|------------------------------------
+TOPIC             | {Shelly-ID}/online | {Shelly-ID} entsprechend einsetzen.
+MATCHER           | EXACT              |
+ERROR_PATTERN     | false              |
+OK_PATTERN        | true               |
+DELAY_TIME        | 0.0                | Bei vielen Kommunikationsstörungen den Wert erhöhen.
 
 # Vorlagen für die Ein-/Ausgabe von Werten
 
