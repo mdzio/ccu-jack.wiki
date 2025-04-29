@@ -270,22 +270,23 @@ Die Auswertungsreihenfolge der Funktionen ist also von der innersten Klammer zur
 
 Folgende zusätzliche Funktionen stehen zur Verfügung:
 
-| Funktion  | Argumente                      | Beschreibung                                                                                 | ab Version |
-|-----------|--------------------------------|----------------------------------------------------------------------------------------------|------------|
-| round     | Zahl                           | Die Zahl wird zur nächstliegenden Ganzzahl gerundet.                                         |            |
-| parseJSON | Text                           | Der Text wird in ein JSON-Objekt umgewandelt.                                                |            |
-| contains  | Text Suchtext                  | Es wird geprüft, ob der Suchtext im Text enthalten ist.                                      | v2.2.1     |
-| fields    | Text                           | Der Text wird anhand der Leerräume zerlegt.                                                  | v2.2.1     |
-| split     | Text Trenntext                 | Der Text wird anhand des Trenntextes zerlegt.                                                | v2.2.1     |
-| toLower   | Text                           | Der Text wird in Kleinbuchstaben umgewandelt.                                                | v2.2.1     |
-| toUpper   | Text                           | Der Text wird in Großbuchstaben umgewandelt.                                                 | v2.2.1     |
-| trimSpace | Text                           | Leerraum vor und hinter dem Text wird entfernt.                                              | v2.2.1     |
-| add       | a b                            | a und b werden addiert.                                                                      | v2.7.0     |
-| sub       | a b                            | b wird von a subtrahiert.                                                                    | v2.7.0     |
-| mul       | a b                            | a und b werden multipliziert.                                                                | v2.7.0     |
-| div       | a b                            | a wird durch b dividiert.                                                                    | v2.7.0     |
-| mapRange  | inMin inMax outMin outMax Wert | Der Wert wird vom Wertebereich inMin/inMax auf den Wertebereich outMin/outMax abgebildet.    | v2.7.0     |
-| param     | Parametername                  | Referenziert andere Parameter (Formate: "Gerät:Kanal.Param" oder "Kanal.Param" oder "Param") | v2.12.0    |
+| Funktion    | Argumente                      | Beschreibung                                                                                           | ab Version |
+|-------------|--------------------------------|--------------------------------------------------------------------------------------------------------|------------|
+| round       | Zahl                           | Die Zahl wird zur nächstliegenden Ganzzahl gerundet.                                                   |            |
+| parseJSON   | Text                           | Der Text wird in ein JSON-Objekt umgewandelt.                                                          |            |
+| contains    | Text Suchtext                  | Es wird geprüft, ob der Suchtext im Text enthalten ist.                                                | v2.2.1     |
+| fields      | Text                           | Der Text wird anhand der Leerräume zerlegt.                                                            | v2.2.1     |
+| split       | Text Trenntext                 | Der Text wird anhand des Trenntextes zerlegt.                                                          | v2.2.1     |
+| toLower     | Text                           | Der Text wird in Kleinbuchstaben umgewandelt.                                                          | v2.2.1     |
+| toUpper     | Text                           | Der Text wird in Großbuchstaben umgewandelt.                                                           | v2.2.1     |
+| trimSpace   | Text                           | Leerraum vor und hinter dem Text wird entfernt.                                                        | v2.2.1     |
+| add         | a b                            | a und b werden addiert.                                                                                | v2.7.0     |
+| sub         | a b                            | b wird von a subtrahiert.                                                                              | v2.7.0     |
+| mul         | a b                            | a und b werden multipliziert.                                                                          | v2.7.0     |
+| div         | a b                            | a wird durch b dividiert.                                                                              | v2.7.0     |
+| mapRange    | inMin inMax outMin outMax Wert | Der Wert wird vom Wertebereich inMin/inMax auf den Wertebereich outMin/outMax abgebildet.              | v2.7.0     |
+| param       | Parametername                  | Referenziert andere Parameter (Formate: "Gerät:Kanal.Param" oder "Kanal.Param" oder "Param")           | v2.12.0    |
+| masterParam | Parametername                  | Referenziert andere Geräteeinstellungen (Formate: "Gerät:Kanal.Param" oder "Kanal.Param" oder "Param") | v2.12.0    |
 
 ### Beispiele für die Funktion `param`
 
