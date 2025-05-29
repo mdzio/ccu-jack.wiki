@@ -287,6 +287,7 @@ Folgende zusätzliche Funktionen stehen zur Verfügung:
 | mapRange    | inMin inMax outMin outMax Wert | Der Wert wird vom Wertebereich inMin/inMax auf den Wertebereich outMin/outMax abgebildet.              | v2.7.0     |
 | param       | Parametername                  | Referenziert andere Parameter (Formate: "Gerät:Kanal.Param" oder "Kanal.Param" oder "Param")           | v2.12.0    |
 | masterParam | Parametername                  | Referenziert andere Geräteeinstellungen (Formate: "Gerät:Kanal.Param" oder "Kanal.Param" oder "Param") | v2.12.0    |
+| dimmerOut | Kanalname | Referenziert den skalierten Ausgangswertes eines anderen Dimmer-Kanals (Formate: "Gerät:Kanal" oder "Kanal") | v2.12.0    |
 
 ### Beispiele für die Funktion `param`
 
