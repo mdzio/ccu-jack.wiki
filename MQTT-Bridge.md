@@ -9,23 +9,27 @@ Der CCU-Jack kann eine Verbindung zu anderen MQTT-Servern bzw. anderen CCUs mit 
 
 Durch die virtuellen MQTT-Geräte des CCU-Jacks können beliebige MQTT-Nachrichten erzeugt werden und auch auf beliebige MQTT-Nachrichten reagiert werden. Die virtuellen Geräte können direkt in CCU-Programmen angesteuert und auch abgefragt werden.
 
-Es kann nur eine Brücke zu **einem** anderen Server aufgebaut werden. Eine Vernetzung von mehreren MQTT-Severn kann über eine Baumstruktur oder einem zentralen Server erfolgen. Eine verschlüsselte Verbindung mit TLS zu einem anderen MQTT-Server ist noch nicht möglich.
+Es kann nur eine Brücke zu **einem** anderen Server aufgebaut werden. Eine Vernetzung von mehreren MQTT-Severn kann über eine Baumstruktur oder einem zentralen Server erfolgen.
 
 ## Konfiguration
 
 Für die MQTT-Brücke müssen die Verbindung zu dem zweiten MQTT-Server, die eingehenden und die ausgehenden _Topics_ konfiguriert werden. Zurzeit erfolgt die Konfiguration in der Datei _ccu-jack.cfg_ (siehe dazu auch [Add-On Installationsdetails](AddOn-Installationsdetails) und [CCU-Dateitransfer und Konsolenzugriff](CCU-Dateitransfer-und-Konsolenzugriff)). Die Konfigurationsdatei darf nur geändert werden, wenn der CCU-Jack gestoppt ist.
 
-| Konfigurationsoption     | Bedeutung                                               |
-| ------------------------ | ------------------------------------------------------- |
-| MQTT.Bridge.Enable       | Ein- oder Ausschalten der MQTT-Brücke (true oder false) |
-| MQTT.Bridge.Address      | IP-Adresse oder Host-Name des entfernten MQTT-Servers   |
-| MQTT.Bridge.Port         | Port des entfernten MQTT-Servers                        |
-| MQTT.Bridge.Username     | Benutzername für den entfernten MQTT-Severs             |
-| MQTT.Bridge.Password     | Passwort für den entfernten MQTT-Severs                 |
-| MQTT.Bridge.ClientID     | Identifizierung des lokalen MQTT-Clients                |
-| MQTT.Bridge.CleanSession | Sitzungsdaten löschen (s.a. MQTT-Spezifikation)         |
-| MQTT.Bridge.Incoming     | Eingehende _Topics_ (siehe unten)                       |
-| MQTT.Bridge.Outgoing     | Ausgehende _Topics_ (siehe unten)                       |
+| Konfigurationsoption     | Bedeutung                                                                                    |
+|--------------------------|----------------------------------------------------------------------------------------------|
+| MQTT.Bridge.Enable       | Ein- oder Ausschalten der MQTT-Brücke (true oder false)                                      |
+| MQTT.Bridge.Address      | IP-Adresse oder Host-Name des entfernten MQTT-Servers                                        |
+| MQTT.Bridge.Port         | Port des entfernten MQTT-Servers                                                             |
+| MQTT.Bridge.BufferSize   | Maximale Größe einer MQTT-Nachricht in Bytes (optional, Standardwert 262144)                                      |
+| MQTT.Bridge.UseTLS       | Verwende eine gesicherte Verbindung mit Zertifikaten (true oder false, optional)             |
+| MQTT.Bridge.CACertFile   | Stammzertifikate zur Überprüfung des entfernten MQTT-Servers (optional) |
+| MQTT.Bridge.Insecure     | Zertifikat des entfernten MQTT-Servers nicht prüfen. (true oder false, optional)             |
+| MQTT.Bridge.Username     | Benutzername für den entfernten MQTT-Severs                                                  |
+| MQTT.Bridge.Password     | Passwort für den entfernten MQTT-Severs                                                      |
+| MQTT.Bridge.ClientID     | Identifizierung des lokalen MQTT-Clients                                                     |
+| MQTT.Bridge.CleanSession | Sitzungsdaten löschen (s.a. MQTT-Spezifikation)                                              |
+| MQTT.Bridge.Incoming     | Eingehende _Topics_ (siehe unten)                                                            |
+| MQTT.Bridge.Outgoing     | Ausgehende _Topics_ (siehe unten)                                                            |
 
 Dies ist ein Konfigurationsbeispiel. Es sind nur Optionen aufgelistet, die für die Konfiguration der MQTT-Brücke relevant sind:
 
