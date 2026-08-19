@@ -46,7 +46,12 @@ Beispielkonfigurationsdatei:
       "ClientID": "",
       "CleanSession": true,
       "Incoming": [],
-      "Outgoing": []
+      "Outgoing": [],
+      "WillTopic": "",
+      "WillPayloadConnected": "",
+      "WillPayloadDisconnected": "",
+      "WillQoS": 0,
+      "WillRetain": false
     }
   },
   "BINRPC": {
@@ -73,3 +78,5 @@ Folgende zwei Optionen müssen mindestens vor dem ersten Start angepasst werden.
 Log-Meldungen werden auf der Fehlerausgabe (STDERR) oder in die mit der Option `Logging.FilePath` angegebenen Datei ausgegeben, wenn sie mindestens die mit der Option `Logging.Level` gesetzte Dringlichkeit (OFF, ERROR, WARNING, INFO, DEBUG oder TRACE) besitzen.
 
 `MQTT.BufferSize` und `MQTT.Bridge.BufferSize` beeinflussen die maximal mögliche Größe der MQTT-Payload (Einheit: Bytes). Wenn kein Wert gesetzt ist (0), dann werden automatisch 262144 Bytes verwendet.
+
+Ab Version **2.13.0** unterstützt die MQTT-Bridge die Konfiguration eines Last Will und Status-Topics. Damit können Abonnenten auf dem entfernten Broker erkennen, ob die Bridge verbunden ist. Wenn die Option `MQTT.Bridge.WillTopic` gesetzt ist, wird nach einer erfolgreichen Verbindung die mit `MQTT.Bridge.WillPayloadConnected` angegebene Payload veröffentlicht. Zudem wird `MQTT.Bridge.WillPayloadDisconnected` als MQTT Last Will registriert, das vom Broker automatisch veröffentlicht wird, wenn die Verbindung unerwartet abbricht. Die QoS-Ebene kann mit `MQTT.Bridge.WillQoS` (0, 1 oder 2) und das Behalten der Nachricht mit `MQTT.Bridge.WillRetain` (true/false) konfiguriert werden.
