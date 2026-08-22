@@ -15,21 +15,28 @@ Es kann nur eine Brücke zu **einem** anderen Server aufgebaut werden. Eine Vern
 
 Für die MQTT-Brücke müssen die Verbindung zu dem zweiten MQTT-Server, die eingehenden und die ausgehenden _Topics_ konfiguriert werden. Zurzeit erfolgt die Konfiguration in der Datei _ccu-jack.cfg_ (siehe dazu auch [Add-On Installationsdetails](AddOn-Installationsdetails) und [CCU-Dateitransfer und Konsolenzugriff](CCU-Dateitransfer-und-Konsolenzugriff)). Die Konfigurationsdatei darf nur geändert werden, wenn der CCU-Jack gestoppt ist.
 
-| Konfigurationsoption     | Bedeutung                                                                                    |
-|--------------------------|----------------------------------------------------------------------------------------------|
-| MQTT.Bridge.Enable       | Ein- oder Ausschalten der MQTT-Brücke (true oder false)                                      |
-| MQTT.Bridge.Address      | IP-Adresse oder Host-Name des entfernten MQTT-Servers                                        |
-| MQTT.Bridge.Port         | Port des entfernten MQTT-Servers                                                             |
-| MQTT.Bridge.BufferSize   | Maximale Größe einer MQTT-Nachricht in Bytes (optional, Standardwert 262144)                                      |
-| MQTT.Bridge.UseTLS       | Verwende eine gesicherte Verbindung mit Zertifikaten (true oder false, optional)             |
-| MQTT.Bridge.CACertFile   | Stammzertifikate zur Überprüfung des entfernten MQTT-Servers (optional) |
-| MQTT.Bridge.Insecure     | Zertifikat des entfernten MQTT-Servers nicht prüfen. (true oder false, optional)             |
-| MQTT.Bridge.Username     | Benutzername für den entfernten MQTT-Severs                                                  |
-| MQTT.Bridge.Password     | Passwort für den entfernten MQTT-Severs                                                      |
-| MQTT.Bridge.ClientID     | Identifizierung des lokalen MQTT-Clients                                                     |
-| MQTT.Bridge.CleanSession | Sitzungsdaten löschen (s.a. MQTT-Spezifikation)                                              |
-| MQTT.Bridge.Incoming     | Eingehende _Topics_ (siehe unten)                                                            |
-| MQTT.Bridge.Outgoing     | Ausgehende _Topics_ (siehe unten)                                                            |
+| Konfigurationsoption                | Bedeutung                                                                        |
+|-------------------------------------|----------------------------------------------------------------------------------|
+| MQTT.Bridge.Enable                  | Ein- oder Ausschalten der MQTT-Brücke (true oder false)                          |
+| MQTT.Bridge.Address                 | IP-Adresse oder Host-Name des entfernten MQTT-Servers                            |
+| MQTT.Bridge.Port                    | Port des entfernten MQTT-Servers                                                 |
+| MQTT.Bridge.BufferSize              | Maximale Größe einer MQTT-Nachricht in Bytes (optional, Standardwert 262144)     |
+| MQTT.Bridge.UseTLS                  | Verwende eine gesicherte Verbindung mit Zertifikaten (true oder false, optional) |
+| MQTT.Bridge.CACertFile              | Stammzertifikate zur Überprüfung des entfernten MQTT-Servers (optional)          |
+| MQTT.Bridge.Insecure                | Zertifikat des entfernten MQTT-Servers nicht prüfen. (true oder false, optional) |
+| MQTT.Bridge.Username                | Benutzername für den entfernten MQTT-Severs                                      |
+| MQTT.Bridge.Password                | Passwort für den entfernten MQTT-Severs                                          |
+| MQTT.Bridge.ClientID                | Identifizierung des lokalen MQTT-Clients                                         |
+| MQTT.Bridge.CleanSession            | Sitzungsdaten löschen (s.a. MQTT-Spezifikation)                                  |
+| MQTT.Bridge.Incoming                | Eingehende _Topics_ (siehe unten)                                                |
+| MQTT.Bridge.Outgoing                | Ausgehende _Topics_ (siehe unten)                                                |
+| MQTT.Bridge.WillTopic               | Topic für den Last Will und Status-Meldungen (optional)                          |
+| MQTT.Bridge.WillPayloadConnected    | Payload die nach Verbindungsaufbau veröffentlicht wird (optional)                |
+| MQTT.Bridge.WillPayloadDisconnected | Payload die als Last Will hinterlegt wird (optional)                             |
+| MQTT.Bridge.WillQoS                 | QoS-Ebene für den Last Will (0, 1 oder 2, optional, Standardwert 0)              |
+| MQTT.Bridge.WillRetain              | Last Will Nachricht beibehalten (true oder false, optional, Standardwert false)  |
+
+Ab Version **2.13.0** unterstützt die MQTT-Bridge die Konfiguration eines Last Will und Status-Topics. Damit können Abonnenten auf dem entfernten Broker erkennen, ob die Bridge verbunden ist. Das Topic ist nur auf dem entfernten MQTT-Server verfügbar, der über die Bridge angebunden ist. Auf dem eingebetteten MQTT-Server des CCU-Jacks wird es nicht publiziert. Wenn die Option `MQTT.Bridge.WillTopic` gesetzt ist, wird nach einer erfolgreichen Verbindung die mit `MQTT.Bridge.WillPayloadConnected` angegebene Payload veröffentlicht. Zudem wird `MQTT.Bridge.WillPayloadDisconnected` als MQTT Last Will registriert, das vom Broker automatisch veröffentlicht wird, wenn die Verbindung unerwartet abbricht. Die QoS-Ebene kann mit `MQTT.Bridge.WillQoS` (0, 1 oder 2) und das Behalten der Nachricht mit `MQTT.Bridge.WillRetain` (true/false) konfiguriert werden.
 
 Dies ist ein Konfigurationsbeispiel. Es sind nur Optionen aufgelistet, die für die Konfiguration der MQTT-Brücke relevant sind:
 
@@ -59,7 +66,7 @@ Dies ist ein Konfigurationsbeispiel. Es sind nur Optionen aufgelistet, die für 
 Mit den Konfigurationseigenschaften _MQTT.Bridge.Incoming_ und _MQTT.Bridge.Outgoing_ wird festgelegt, welche lokalen _Topics_ an den entfernten Server versendet und welche _Topics_ vom entfernten MQTT-Server empfangen werden sollen. Jeder Eintrag in _MQTT.Bridge.Incoming_ bzw. _Outgoing_ muss folgende Eigenschaften besitzen:
 
 | Eigenschaft  | Bedeutung                                                   |
-| ------------ | ----------------------------------------------------------- |
+|--------------|-------------------------------------------------------------|
 | Pattern      | MQTT-Suchmuster (optional mit den Platzhaltern `#` und `+`) |
 | LocalPrefix  | Lokales Präfix für die _Topics_                             |
 | RemotePrefix | Präfix für die _Topics_ vom entfernten MQTT-Server          |
