@@ -1,10 +1,10 @@
-# Installation als Add-On auf einer CCU3 oder RaspberryMatic
+# Installation als Add-On auf einer CCU3 oder [OpenCCU](https://openccu.de)
 
-Im Folgenden sind Details zur Installation des CCU-Jacks als Add-On auf einer CCU3 oder RaspberryMatic zu finden.
+Im Folgenden sind Details zur Installation des CCU-Jacks als Add-On auf einer CCU3 oder OpenCCU zu finden.
 
 ## Dateiorte
 
-Dateiorte des CCU-Jacks auf der CCU3/RaspberryMatic nach der Installation des Add-Ons:
+Dateiorte des CCU-Jacks auf der CCU3/OpenCCU nach der Installation des Add-Ons:
 * Hauptverzeichnis: /usr/local/addons/ccu-jack
 * Konfigurationsdatei: /usr/local/addons/ccu-jack/ccu-jack.cfg
 * Log-Datei: /var/log/ccu-jack.log
@@ -12,9 +12,9 @@ Dateiorte des CCU-Jacks auf der CCU3/RaspberryMatic nach der Installation des Ad
 
 ## Start-/Stop-Skript
 
-Auf der Kommandozeile/Konsole der CCU/RaspberryMatic können folgende Befehle verwendet werden:
+Auf der Kommandozeile/Konsole der CCU/OpenCCU können folgende Befehle verwendet werden:
 
-Stoppen der Monit-Überwachung (nur auf RaspberryMatic):
+Stoppen der Monit-Überwachung (nur auf OpenCCU):
 ```
 monit unmonitor ccu-jack
 ```
@@ -29,7 +29,7 @@ Starten des CCU-Jacks (Es muss der Parameter _init_ verwendet werden.):
 /usr/local/etc/config/rc.d/ccu-jack init
 ```
 
-Starten der Monit-Überwachung (nur auf RaspberryMatic):
+Starten der Monit-Überwachung (nur auf OpenCCU):
 ```
 monit monitor ccu-jack
 ```

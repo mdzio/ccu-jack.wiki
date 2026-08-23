@@ -4,7 +4,7 @@
 
 Folgende Schritte sind einmalig auszuführen:
 
-* Installation CCU-Jack als Add-On auf der CCU3 oder RaspberryMatic
+* Installation CCU-Jack als Add-On auf der CCU3 oder [OpenCCU](https://openccu.de)
 * Freischaltung der Ports 2121 und 1883 in der CCU-Firewall
 * Akivierung von virtuellen Geräten in der Konfigurationsoberfläche des CCU-Jacks (Web-UI CCU → Einstellungen → Systemsteuerung → CCU-Jack → Konfiguration → CCU-Anbindung → Virtuelle Geräte aktivieren)
 

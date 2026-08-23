@@ -43,7 +43,7 @@ Befehl                                | Funktion
 **tail** -f _Dateipfad_               | Ende einer Log-Datei verfolgen (Abbruch mit Strg-C)
 **vi** _Dateipfad_                    | [Vorinstallierter Texteditor VI](https://de.wikipedia.org/wiki/Vi) (z.B. für Konfigurationsdateien)
 
-Besondere Befehle für die CCU3/RaspberryMatic:
+Besondere Befehle für die CCU3/[OpenCCU](https://openccu.de):
 
 Befehl                                | Funktion
 --------------------------------------|----------------------------------------------
