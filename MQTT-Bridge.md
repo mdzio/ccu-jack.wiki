@@ -123,6 +123,11 @@ Die CCU ist im überlagerten MQTT-Server unter dem Topic-Prefix `charly/` zu fin
       "Password": "geheim",
       "ClientID": "charly",
       "CleanSession": true,
+      "WillTopic": "charly/connection-status",
+      "WillPayloadConnected": "connected",
+      "WillPayloadDisconnected": "disconnected",
+      "WillQoS": 0,
+      "WillRetain": true,
       "Incoming": [
         {
           "Pattern": "+/set/#",
