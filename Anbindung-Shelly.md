@@ -138,6 +138,97 @@ Die Geräteoberfläche sieht dann in der CCU folgendermaßen aus:
 
 Hinweis: Alle analogen Eingänge werden mit der Bezeichnung _Eingangsspannung_ angezeigt, bzw. der Kanalparameter heißt immer _VOLTAGE_. Dies ist dadurch bedingt, dass die virtuellen Kanäle von einem realen HmIP-MIO16-PCB abgeleitet wurden. Dadurch wird die höchste Kompatibilität zur CCU-Software erreicht.
 
+## Anbindung Shelly Pro 3EM
+
+Im Gegensatz zum Shelly EM3 veröffentlicht der Shelly Pro 3EM nicht jeden Messwert auf einem eigenen _Topic_, sondern alle Werte gebündelt als JSON-Dokument auf wenigen _Topics_. Die einzelnen Messwerte müssen deshalb über das Kanal-Muster (_PATTERN_) aus dem JSON herausgelöst werden.
+
+Sobald sich der Shelly Pro 3EM mit dem eingebetteten MQTT-Server des CCU-Jacks verbunden hat, sollten Nachrichten auf folgenden MQTT-Topics auftauchen:
+
+![Shelly Pro 3EM Topics](media/shelly-pro-3em-topics.png)
+
+(Werkzeug: [MQTT Explorer](http://mqtt-explorer.com/))
+
+Relevant sind die beiden _Topics_ unterhalb von _status_:
+
+- _status/em:0_ — Momentanwerte der drei Phasen (Strom, Spannung, Wirk- und Scheinleistung, Leistungsfaktor, Frequenz) sowie die Summenwerte.
+- _status/emdata:0_ — Energiezähler der drei Phasen sowie die Summenwerte.
+
+Beispiel für den Inhalt von _status/em:0_:
+
+```json
+{
+  "id": 0,
+  "a_current": 0.027,
+  "a_voltage": 232.2,
+  "a_act_power": 0,
+  "a_aprt_power": 6.4,
+  "a_pf": 0.52,
+  "a_freq": 50,
+  "b_current": 0.146,
+  "b_voltage": 230.3,
+  "b_act_power": 18.4,
+  "b_aprt_power": 33.6,
+  "b_pf": 0.69,
+  "b_freq": 50,
+  "c_current": 8.391,
+  "c_voltage": 228.3,
+  "c_act_power": 1907.8,
+  "c_aprt_power": 1913.8,
+  "c_pf": 1,
+  "c_freq": 50,
+  "n_current": null,
+  "total_current": 8.564,
+  "total_act_power": 1926.188,
+  "total_aprt_power": 1953.76,
+  "user_calibrated_phase": []
+}
+```
+
+Beispiel für den Inhalt von _status/emdata:0_:
+
+```json
+{
+  "id": 0,
+  "a_total_act_energy": 7024.6,
+  "a_total_act_ret_energy": 19,
+  "b_total_act_energy": 14723.88,
+  "b_total_act_ret_energy": 4.59,
+  "c_total_act_energy": 42307.57,
+  "c_total_act_ret_energy": 0.11,
+  "total_act": 64056.05,
+  "total_act_ret": 23.69
+}
+```
+
+Im CCU-Jack ist ein virtuelles Gerät mit so vielen _MQTT-Analogwertempfängern_ anzulegen, wie Messwerte angebunden werden sollen. Nach dem Erstellen erscheint das Gerät im Posteingang der CCU und die Kanäle können dort benannt und konfiguriert werden:
+
+![Shelly Pro 3EM Kanalparameter](media/shelly-pro-3em-channels.png)
+
+Jeder Kanal wird dabei nach dem gleichen Schema eingestellt. Lediglich das _PATTERN_ unterscheidet sich, denn es wählt das gewünschte Feld aus dem JSON-Dokument aus:
+
+| Parameter    | Wert                                     |
+| ------------ | ---------------------------------------- |
+| TOPIC        | shellypro3em/status/em:0                 |
+| PATTERN      | {{(parseJSON .).total_act_power}}        |
+| EXTRACTOR    | TEMPLATE                                 |
+| REGEXP_GROUP | 0                                        |
+
+Beispielhafte Belegung der ersten Kanäle:
+
+| Kanal | Bezeichnung        | TOPIC                    | PATTERN                            |
+| ----- | ------------------ | ------------------------ | ---------------------------------- |
+| 1     | Summe Wirkleistung | shellypro3em/status/em:0 | {{(parseJSON .).total_act_power}}  |
+| 2     | Summe Scheinleistung | shellypro3em/status/em:0 | {{(parseJSON .).total_aprt_power}} |
+| 3     | Summe Strom       | shellypro3em/status/em:0 | {{(parseJSON .).total_current}}    |
+| 4     | L1-Wirkleistung    | shellypro3em/status/em:0 | {{(parseJSON .).a_act_power}}      |
+| 5     | L1-Scheinleistung  | shellypro3em/status/em:0 | {{(parseJSON .).a_aprt_power}}     |
+
+Weitere Messwerte lassen sich auf die gleiche Weise anbinden, indem im _PATTERN_ der Feldname aus den obigen JSON-Dokumenten eingesetzt wird. Die Phasen L1, L2 und L3 werden dabei mit den Präfixen _a\__, _b\__ und _c\__ bezeichnet, z.B. _b_voltage_ für die Spannung der Phase L2. Für die Energiezähler ist als _TOPIC_ shellypro3em/status/emdata:0 zu verwenden, z.B. mit dem _PATTERN_ {{(parseJSON .).total_act}} für die insgesamt bezogene Energie.
+
+Hinweis: Das MQTT-Präfix und damit der Anfang aller _Topics_ ist in der Gerätekonfiguration einstellbar. In den obigen Beispielen wurde es auf _shellypro3em_ gesetzt. Standardmäßig enthält es zusätzlich die Seriennummer des Gerätes, also z.B. shellypro3em-_Seriennr._/status/em:0.
+
+Hinweis: Alle analogen Eingänge werden in der CCU mit der Bezeichnung _Eingangsspannung_ angezeigt, bzw. der Kanalparameter heißt immer _VOLTAGE_ (siehe Hinweis beim Shelly EM3).
+
 ## Anbindung Shelly Plus 1PM (ab Firmware V0.14.0)
 
 Im folgenden Bild sind die Verbindungseinstellungen zu finden:
