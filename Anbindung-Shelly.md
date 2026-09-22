@@ -63,6 +63,28 @@ Für den Shelly Dimmer 1 sind leicht geänderte _Topics_ gegenüber den Shelly D
 | COMMAND_TOPIC  | shellies/shellydimmer-_Seriennr._/light/0/set                                | _Seriennr._ ist mit der Seriennummer des Gerätes zu ersetzen. |
 | FEEDBACK_TOPIC | shellies/shellydimmer-_Seriennr._/light/0/status                             | _Seriennr._ ist mit der Seriennummer des Gerätes zu ersetzen. |
 
+## Anbindung Shelly Dimmer Gen4
+
+Auch für den Shelly Dimmer Gen4 muss ein virtuelles Gerät mit einem _MQTT Dimmer_-Kanal angelegt werden. Gegenüber dem Shelly Dimmer 2 haben sich die _Topics_ und die Nutzdaten geändert.
+
+Der virtuelle Kanal ist auf der CCU folgendermaßen einzustellen:
+
+| Parameter      | Wert                                                                         | Bemerkungen                                                   |
+| -------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| RANGE_MIN      | 0.0                                                                          |                                                               |
+| RANGE_MAX      | 100.0                                                                        |                                                               |
+| COMMAND_TOPIC  | shellydimmerg4-_Seriennr._/command/light:0                                   | _Seriennr._ ist mit der Seriennummer des Gerätes zu ersetzen. |
+| RETAIN         | _Nicht Gesetzt_                                                              |                                                               |
+| TEMPLATE       | {{if eq . 0.0}}set,false{{else}}set,true,{{printf "%.0f" .}}{{end}}          |                                                               |
+| FEEDBACK_TOPIC | shellydimmerg4-_Seriennr._/status/light:0                                    | _Seriennr._ ist mit der Seriennummer des Gerätes zu ersetzen. |
+| PATTERN        | {{with parseJSON .}}{{if .output}}{{.brightness}}{{else}}0{{end}}{{end}}     |                                                               |
+| EXTRACTOR      | _TEMPLATE_                                                                   |                                                               |
+| REGEXP_GROUP   | 0                                                                            | Nicht relevant                                                |
+
+Hinweis: Die _Topics_ des Shelly Dimmer Gen4 beginnen standardmäßig direkt mit dem Gerätenamen, also ohne das Präfix _shellies/_. Das MQTT-Präfix kann in der Gerätekonfiguration angepasst werden.
+
+Wichtig: _RETAIN_ sollte bei Geräten, die über WLAN angebunden sind, **nicht** gesetzt werden. Ansonsten kann es zu geisterhaften Schaltungen bei WLAN-Neuverbindungen kommen.
+
 ## Anbindung Shelly EM3
 
 Sobald sich der Shelly EM3 mit dem eingebetteten MQTT-Server des CCU-Jacks verbunden hat, sollten Nachrichten auf folgenden MQTT-Topics auftauchen:
