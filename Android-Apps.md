@@ -1,8 +1,8 @@
 # Android-Apps
 
-### _MQTT Dash_
+### _MQTT Dash 2_
 
-Mit der kostenlosen Android App [MQTT Dash (IoT, Smart Home)](https://play.google.com/store/apps/details?id=net.routix.mqttdash&hl=de_DE) können Dashboards erstellt und über den CCU-Jack an die CCU angebunden werden.
+Mit der kostenlosen Android App [MQTT Dash 2 (IoT, Smart Home)](https://play.google.com/store/apps/details?id=net.routix.mqttdash2&hl=de_DE) können Dashboards erstellt und über den CCU-Jack an die CCU angebunden werden. Die Einrichtung ist in einer bebilderten Anleitung beschrieben: [MQTT Dash 2 mit dem CCU-Jack verwenden](MQTT-Dash-2)
 
 ### _HTTP Request Shortcuts_
 
